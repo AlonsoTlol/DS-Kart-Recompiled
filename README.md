@@ -90,6 +90,20 @@ The first time you press PLAY, the launcher translates and compiles the game on 
 it takes about 5 minutes with 8 cores (longer with fewer). After that the game starts instantly.
 These figures are estimates: so far it has been tested on an Intel Core i7-14700KF with 32 GB of RAM.
 
+## "My antivirus says it's a virus"
+
+It's a **false positive**. Some antivirus programs (and some engines on VirusTotal) flag the launcher because it isn't
+digitally signed yet and because of what it has to do: it checks GitHub for updates, runs a C compiler and creates a
+new `.exe` on your PC. That's how it builds the game from **your own** ROM, so no Nintendo code is ever shared here.
+We have reported it to Microsoft, and we'd like to sign the files in the future.
+
+Everything is open source, so you can check it yourself:
+
+- **Compare the file:** on the release page, GitHub shows the SHA-256 of every zip. Get yours in PowerShell with
+  `Get-FileHash .\DS-Kart-Recompiled-Launcher-Windows-v1.0.7.zip` (use your zip's name) and check that both match.
+- **Build the launcher yourself** from the code in this repository (`launcher/compilar.sh`, with the C# compiler that
+  comes with Windows): you get the same program.
+
 ## Status
 
 - ✅ Single player: Grand Prix, Time Trials, VS, Battle and Missions
@@ -203,6 +217,21 @@ El 3D lo dibuja el procesador, así que importa mucho más el procesador que la 
 La primera vez que le das a JUGAR, el launcher traduce y compila el juego en tu PC:
 tarda unos 5 minutos con 8 núcleos (más con menos). Después el juego arranca al momento.
 Son cifras aproximadas: de momento se ha probado en un Intel Core i7-14700KF con 32 GB de RAM.
+
+## "Mi antivirus dice que es un virus"
+
+Es un **falso positivo**. Algunos antivirus (y algunos motores de VirusTotal) marcan el launcher porque todavía no
+está firmado digitalmente y por lo que tiene que hacer: mira en GitHub si hay versión nueva, ejecuta un compilador de C
+y crea un `.exe` nuevo en tu PC. Así es como prepara el juego a partir de **tu** ROM, para que aquí no se comparta nunca
+código de Nintendo. Ya lo hemos enviado a Microsoft, y más adelante queremos firmar los archivos.
+
+Todo es código abierto, así que puedes comprobarlo tú:
+
+- **Compara el archivo:** en la página de la versión, GitHub enseña el SHA-256 de cada zip. Saca el del tuyo en
+  PowerShell con `Get-FileHash .\DS-Kart-Recompiled-Launcher-Windows-v1.0.7.zip` (con el nombre de tu zip) y mira que
+  coincidan.
+- **Compila tú el launcher** con el código de este repositorio (`launcher/compilar.sh`, con el compilador de C# que
+  viene con Windows): sale el mismo programa.
 
 ## Estado
 
