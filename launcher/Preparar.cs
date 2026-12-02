@@ -26,7 +26,7 @@ using System.Windows;
 using System.Windows.Controls;
 
 partial class Launcher {
-    const string VERSION_NUM = "1.1.0";
+    const string VERSION_NUM = "1.1.1";
     const string REPO = "AlonsoTlol/DS-Kart-Recompiled";
 
     const string URL_PYTHON = "https://www.python.org/ftp/python/3.12.10/python-3.12.10-embed-amd64.zip";
@@ -434,18 +434,38 @@ partial class Launcher {
     static void BuscaActualizacion(bool avisarSiNoHay) {
         var hilo = new Thread(delegate() {
             string tag = null, zip = null, error = null;
+            ServicePointManager.SecurityProtocol |= (SecurityProtocolType)3072;
+            // Primero la página normal de la última versión (github.com/.../releases/latest lleva a .../tag/vX.Y.Z):
+            // la API de GitHub solo deja 60 consultas por hora a cada conexión sin cuenta y, pasadas, el launcher no
+            // se enteraba de las versiones nuevas (1.1.0). El zip de Windows siempre se llama igual.
             try {
-                ServicePointManager.SecurityProtocol |= (SecurityProtocolType)3072;
-                using (var w = new WebClient()) {
-                    w.Headers.Add("User-Agent", "DS-Kart-Recompiled-Launcher");
-                    w.Headers.Add("Accept", "application/vnd.github+json");
-                    w.Encoding = Encoding.UTF8;
-                    string json = w.DownloadString("https://api.github.com/repos/" + REPO + "/releases/latest");
-                    var m = Regex.Match(json, "\"tag_name\"\\s*:\\s*\"v?([0-9.]+)\"");
-                    if (m.Success) tag = m.Groups[1].Value;
-                    zip = ZipWindows(json);
+                var q = (HttpWebRequest)WebRequest.Create("https://github.com/" + REPO + "/releases/latest");
+                q.AllowAutoRedirect = false;
+                q.UserAgent = "DS-Kart-Recompiled-Launcher";
+                q.Timeout = 15000;
+                using (var r = (HttpWebResponse)q.GetResponse()) {
+                    var m = Regex.Match(r.Headers["Location"] ?? "", "/tag/v?([0-9.]+)$");
+                    if (m.Success) {
+                        tag = m.Groups[1].Value;
+                        zip = "https://github.com/" + REPO + "/releases/download/v" + tag +
+                              "/DS-Kart-Recompiled-Launcher-Windows-v" + tag + ".zip";
+                    }
                 }
             } catch (Exception ex) { error = ex.Message; }
+            if (tag == null) {  // si no, la API
+                try {
+                    using (var w = new WebClient()) {
+                        w.Headers.Add("User-Agent", "DS-Kart-Recompiled-Launcher");
+                        w.Headers.Add("Accept", "application/vnd.github+json");
+                        w.Encoding = Encoding.UTF8;
+                        string json = w.DownloadString("https://api.github.com/repos/" + REPO + "/releases/latest");
+                        var m = Regex.Match(json, "\"tag_name\"\\s*:\\s*\"v?([0-9.]+)\"");
+                        if (m.Success) tag = m.Groups[1].Value;
+                        zip = ZipWindows(json);
+                        error = null;
+                    }
+                } catch (Exception ex) { error = ex.Message; }
+            }
             bool hay = tag != null && zip != null && new Version(tag) > new Version(VERSION_NUM);
             if (hay) { versionNueva = tag; zipNueva = zip; }
             buscado.Set();

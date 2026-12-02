@@ -431,26 +431,6 @@ static void pagina_inicio(void) {
     ImGui::PopStyleColor(2);
     if (!listo || ocupado) ImGui::EndDisabled();
     ImGui::Spacing();
-    ImGui::TextDisabled("%s", T("Sala por internet, hasta 8 jugadores"));
-    if (!listo || ocupado) ImGui::BeginDisabled();
-    if (ImGui::Button(T("Crear sala"))) {
-        aviso[0] = 0;
-        strcpy(sala_pedida, "1");
-        lanza(&prepara, "DSKART_AVANCE=1 sh linux/preparar.sh 2>&1");
-    }
-    ImGui::SameLine();
-    static char codigo[8];
-    ImGui::SetNextItemWidth(110);
-    ImGui::InputText("##codigo", codigo, 7, ImGuiInputTextFlags_CharsUppercase | ImGuiInputTextFlags_CharsNoBlank);
-    ImGui::SameLine();
-    if (strlen(codigo) != 6) ImGui::BeginDisabled();
-    if (ImGui::Button(T("Unirse"))) {
-        aviso[0] = 0;
-        snprintf(sala_pedida, sizeof sala_pedida, "%s", codigo);
-        lanza(&prepara, "DSKART_AVANCE=1 sh linux/preparar.sh 2>&1");
-    }
-    if (strlen(codigo) != 6) ImGui::EndDisabled();
-    if (!listo || ocupado) ImGui::EndDisabled();
     if (!hay_rom()) ImGui::TextDisabled("%s", T("Falta la ROM: elígela en Ajustes"));
     else if (!nombre[0]) ImGui::TextDisabled("%s", T("Pon tu nombre en Ajustes para poder jugar"));
     if (prepara.activo) {

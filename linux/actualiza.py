@@ -15,9 +15,26 @@ def numeros(v):
     return tuple(int(x) for x in v.split(".") if x.isdigit())
 
 
-def mira():
-    with open("linux/version.txt") as f:
-        mia = f.read().strip()
+def ultima_por_la_web():
+    """La última versión por la página normal (github.com/.../releases/latest lleva a .../tag/vX.Y.Z) y la dirección
+    de nuestro archivo, que siempre se llama igual. La API de GitHub solo deja 60 consultas por hora a cada conexión
+    sin cuenta: pasadas, no se veían las versiones nuevas (1.1.0)."""
+    r = subprocess.run(["curl", "-sI", "-m", "15", "https://github.com/%s/releases/latest" % REPO],
+                       capture_output=True, check=True)
+    for linea in r.stdout.decode("latin-1").splitlines():
+        if linea.lower().startswith("location:") and "/tag/" in linea:
+            tag = linea.strip().rsplit("/tag/", 1)[1].lstrip("v")
+            if APPIMAGE:
+                nombre = "DS-Kart-Recompiled-v%s-x86_64.AppImage" % tag
+            elif platform.system() == "Darwin":
+                nombre = "DS-Kart-Recompiled-Mac-v%s.zip" % tag
+            else:
+                nombre = "DS-Kart-Recompiled-Linux-v%s.zip" % tag
+            return tag, "https://github.com/%s/releases/download/v%s/%s" % (REPO, tag, nombre)
+    return None, None
+
+
+def ultima_por_la_api():
     r = subprocess.run(["curl", "-fsSL", "-m", "15", "https://api.github.com/repos/%s/releases/latest" % REPO],
                        capture_output=True, check=True)
     d = json.loads(r.stdout)
@@ -25,7 +42,18 @@ def mira():
     marca = "-Mac-" if platform.system() == "Darwin" else "-Linux-"
     if APPIMAGE:
         marca = "x86_64.AppImage"
-    url = next((a["browser_download_url"] for a in d["assets"] if marca in a["name"]), None)
+    return tag, next((a["browser_download_url"] for a in d["assets"] if marca in a["name"]), None)
+
+
+def mira():
+    with open("linux/version.txt") as f:
+        mia = f.read().strip()
+    try:
+        tag, url = ultima_por_la_web()
+    except Exception:
+        tag, url = None, None
+    if not tag:
+        tag, url = ultima_por_la_api()
     if url and numeros(tag) > numeros(mia):
         print(tag, url)
 
