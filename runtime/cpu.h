@@ -83,8 +83,17 @@ void mem7_wr8(uint32_t a, uint32_t v); void mem7_wr16(uint32_t a, uint32_t v);
 void mem7_wr32(uint32_t a, uint32_t v);
 
 // Camino rápido: la RAM principal (0x02xxxxxx); en el ARM9, salvo donde está la DTCM.
-#define EN_MAIN9(a) (((a) >> 24) == 2 && (uint32_t)((a) - g_dtcm_base) >= 0x4000)
-#define EN_MAIN7(a) (((a) >> 24) == 2)
+extern uint32_t g_dwc_extra, g_monton_gs;  // online: ver parches en traducir_mkds.py
+int traza_soc(int antes, uint32_t r0, uint32_t r1, uint32_t r2);  // depuración del envío (wfc_servicios.c)
+uint32_t sombra_base(uint32_t i, uint32_t s, uint32_t b);  // online de 8 (tools/online8.py, wfc_servicios.c)
+int sombra_ajusta(uint32_t *d, uint32_t b, uint32_t k);
+int sombra_borra(uint32_t dst, uint32_t val, uint32_t n);
+uint32_t sombra_dir(uint32_t ad, uint32_t tabla, uint32_t tam);
+int traza_o8(int que, uint32_t r0, uint32_t r1, uint32_t r2);  // DEPURACIÓN
+uint32_t o8_minimo(void);  // pruebas: MKDS_O8_MIN
+uint32_t o8_espera(uint32_t juego);  // pruebas: MKDS_O8_ESPERA
+#define EN_MAIN9(a) (((a) >> 23) == 4 && (uint32_t)((a) - g_dtcm_base) >= 0x4000)  // 02000000-027FFFFF
+#define EN_MAIN7(a) (((a) >> 23) == 4)
 
 #define ACCESOS(suf, EN, slow)                                                         \
     static inline uint32_t rd8##suf(uint32_t a) {                                      \

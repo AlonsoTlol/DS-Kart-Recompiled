@@ -63,6 +63,34 @@ def puentes(d, ram):
     return res
 
 
+# Conexión Wi-Fi de Nintendo (overlay 0)
+PARCHES_O0 = {
+    0x021A32A2: ("traza_o8(1, R[0], R[1], R[2])", ""),  # DEPURACIÓN online de 8: DWC_SendReliable(aid, datos, largo)
+    0x021A3266: ("traza_o8(2, R[0], R[1], R[2])", ""),  # DEPURACIÓN: DWC_SetRecvBuffer(aid, búfer, largo)
+    0x0218E424: ("traza_soc(1, R[0], R[1], R[2])", ""),  # traza: los envíos que fallan (wfc_servicios.c)
+    0x0218E428: ("traza_soc(0, R[0], R[1], R[2])", ""),  # traza: lo que devuelve
+    # SOC_SendTo con un socket que no espera: si el hilo de envío del socket aún está con lo anterior (su mutex,
+    # OS_TryLockMutex), devuelve -6 y lo que se quería mandar se pierde. GameSpy manda cada mensaje al servidor de
+    # listas en dos trozos (cabecera de 9 bytes y datos) y no mira si el segundo falla: la conexión se queda con una
+    # cabecera sin datos y todo lo que viene detrás se lee mal. Con 4 jugadores el anfitrión manda 3 mensajes seguidos
+    # y casi nunca choca; con 5 o más, el 4.º se pierde siempre y el grupo se deshace a los 36 s. Aquí espera al mutex
+    # (OS_LockMutex), como haría un socket que sí espera.
+    0x021A82FA: ("1", "R[14] = 0x021A82FFu; A_0200ED34(c); c->func = 0x021A8269u; R[0] = 1;"),
+    # Y si en el búfer de envío no cabe (021A813C), sin esperar también devuelve -6: que espere a que haya sitio y lo
+    # mande todo, como con un socket que espera (r1 = 1 es lo que pone ese camino, en 021A831A).
+    0x021A830E: ("1", "R[1] = 1;"),
+    # Y la orden al hilo del socket va a una cola (OS_SendMessage en 021A701C, sin esperar si la orden no lo pide): si
+    # la cola está llena la orden se tira y también da -6. Que espere a que haya hueco en la cola (no a que se mande).
+    0x021A701A: ("1", "R[1] = R[4]; R[2] = 1;"),
+    0x0219BDCA: ("1", "R[0] = 7;"),  # hasta 8 jugadores: el DWC recibe los demás que caben (el juego pide 3)
+    # La búsqueda de partida puede empezar con el servidor de listas aún ocupado por un mensaje a otra DS: da el error
+    # 3 (sbe_connecterror), que cierra la partida. Con 4 jugadores casi no pasa porque el anfitrión termina antes;
+    # no hace daño: se vuelve a buscar en la siguiente vuelta.
+    0x021A1016: ("R[0] == 3", "R[0] = 0; R[13] += 0x1B4;"),
+    0x0219E596: ("R[0] == 3", "R[4] = 0;"),
+}
+
+
 def overlays(ext, info, fijas, img9=None, escribir=True):
     """Cada overlay se traduce aparte (nombres A_o0_..., tabla con firmas). Devuelve los destinos de sus llamadas
     que caen en el código fijo (img9) y que no son funciones suyas (fijas)."""
@@ -101,7 +129,7 @@ def overlays(ext, info, fijas, img9=None, escribir=True):
                         ganchos[(int(x, 16), True)] = ("traza_llamada", False, "si")
             rcs[n] = traduce(f"overlay {n}", img, sorted(entries), ganchos, f"mkds_o{n}", escribir=False,
                              prefix=f"_o{n}", disp="dispatch", external=fijas, firmas=True,
-                             debiles=debiles)
+                             debiles=debiles, parches=PARCHES_O0 if n == 0 else None)
         # llamadas de un overlay a otro: entradas para el destino en la segunda pasada
         nuevas = False
         for n, rc in rcs.items():
@@ -157,9 +185,59 @@ def arm9(ext, info, extra=(), escribir=True):
         (0x02144C6C, False): ("gancho_ds_paso", False, "si"),      # WM_StepDataSharing
     }
     entries = [(info["arm9_entry"], False)]
-    parches = {0x021189D6: ("g_trucos & 1", "R[0] = 1;")}  # estado de cada copa: desbloqueada
+    parches = {
+        0x021189D6: ("g_trucos & 1", "R[0] = 1;"),  # estado de cada copa: desbloqueada
+        # Online: el montón de 256 KB del DWC (T_0212055C) no da para 8 jugadores y no se puede agrandar porque lo que se
+        # le quita a la RAM lo necesita la carrera. Lo que se pide al buscar partida (sockets, GameSpy, lo que crece con
+        # los jugadores; g_dwc_extra, wfc_servicios.c) va a un montón aparte en la memoria nueva (memoria.c); lo de antes
+        # sigue en la RAM de la DS, porque el Wi-Fi y la conexión no funcionan con sus búferes fuera.
+        0x02120580: ("!g_monton_gs",
+                     "R[0] = 0x02800000u; R[1] = 0x100000u; R[2] = 1; R[14] = 0x02120581u; A_02017988(c); "
+                     "c->func = 0x0212055Du; g_monton_gs = R[0]; R[1] = 0x0217D384u; R[2] = 1;"),
+        0x0212001C: ("g_dwc_extra && g_monton_gs", "R[0] = g_monton_gs;"),
+        0x0211FFDC: ("R[5] >= 0x02800000u", "R[0] = g_monton_gs;"),
+    }
+    p8 = parches8(img)
+    parches = {**p8, **parches}
     return traduce("ARM9", img, entries, hooks, "mkds", escribir=escribir, parches=parches,
                    debiles=set(entradas_extra("faltan.txt")) | set(extra))
+
+
+def parches8(img):
+    """Los parches del online de 8 (tools/online8.py: la sombra del control del online; tools/carrera8.py: la carrera).
+    Para encontrar y comprobar los sitios desensamblan con capstone, que el launcher no instala: donde está, se sacan y
+    se guardan en tools/parches8.json (solo nuestro código C y una huella del ARM9, nada del juego); donde no, se usan
+    los guardados si la huella es la misma (la misma ROM). Si no cuadra, el online se queda en 4."""
+    import hashlib
+    h = hashlib.sha256()
+    for s, d in sorted(img.segs):
+        h.update(s.to_bytes(4, "little") + d)
+    huella = h.hexdigest()
+    ruta = os.path.join(RAIZ, "tools", "parches8.json")
+    try:
+        import capstone  # noqa: F401
+    except ImportError:
+        try:
+            with open(ruta, encoding="utf-8") as f:
+                g = json.load(f)
+        except OSError:
+            g = {}
+        if g.get("huella") != huella:
+            print("  online de 8: sin capstone ni parches guardados para esta ROM; el online se queda en 4")
+            return {}
+        print(f"  online de 8 y carrera de 8: {len(g['parches'])} parches guardados (tools/parches8.json)")
+        return {int(a, 16): tuple(v) for a, v in g["parches"].items()}
+    import online8
+    import carrera8
+    p8, cuenta8 = online8.parches(img)
+    print(f"  online de 8: {cuenta8}")
+    pc8, cuentac8 = carrera8.parches(img)
+    print(f"  carrera de 8: {cuentac8}")
+    todos = {**p8, **pc8}
+    with open(ruta, "w", encoding="utf-8", newline="\n") as f:
+        json.dump({"huella": huella, "parches": {f"{a:08X}": list(v) for a, v in sorted(todos.items())}}, f,
+                  ensure_ascii=False, indent=0)
+    return todos
 
 
 def arm7(ext, info):

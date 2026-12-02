@@ -3,6 +3,7 @@
 #include "ds.h"
 #include "video.h"
 #include <stdio.h>
+#include <stdlib.h>
 
 uint8_t g_main[0x400000];
 uint8_t g_itcm[0x8000];
@@ -32,12 +33,17 @@ static uint8_t *wram_arm7(uint32_t a) {
     return wram7 + (a & 0xFFFF);  // sin WRAM compartida: espejo de la suya
 }
 
+// Memoria que no tiene la DS: el montón de GameSpy en el online (ver parches en traducir_mkds.py), que con 8 jugadores
+// no cabe en el del juego. Va en 0x02800000, otro espejo de la RAM que nadie usa.
+uint8_t g_extra[0x200000];
+#define RAM_O_EXTRA(a) ((a) & 0x800000 ? g_extra + ((a) & (sizeof g_extra - 1)) : g_main + ((a) & 0x3FFFFF))
+
 // ---- ARM9 --------------------------------------------------------------------
 static uint8_t *ptr9(uint32_t a) {
     if ((uint32_t)(a - g_dtcm_base) < 0x4000) return g_dtcm + (a - g_dtcm_base);
     switch (a >> 24) {
     case 0x00: case 0x01: return g_itcm + (a & 0x7FFF);
-    case 0x02: return g_main + (a & 0x3FFFFF);
+    case 0x02: return RAM_O_EXTRA(a);
     case 0x03: return wram_arm9(a);
     case 0x05: return g_paleta + (a & 0x7FF);
     case 0x06: return vram_ptr9(a);   // según los bancos asignados (video.c)
@@ -62,6 +68,14 @@ void vram_depura(void) {
 
 static void escribe9(uint32_t a, uint32_t v, int n) {
     uint8_t *p = ptr9(a);
+    static int vigila = -1;  // DEPURACIÓN (MKDS_VIGILA_IRQ): quién escribe en la tabla de interrupciones (DTCM+8)
+    if (vigila < 0) vigila = getenv("MKDS_VIGILA_IRQ") != NULL;
+    if (vigila && a - g_dtcm_base - 8 < 0x58u && v && v - 0x01FF8000u >= 0x00188000u) {  // valores que no son código
+        static int veces;
+        uint32_t ds_arm9_reg(int r);
+        if (veces++ < 300)
+            fprintf(stderr, "[vigila] escribe %08X = %08X (%d) en %08X, lr %08X\n", a, v, n, ds_arm9_reg(16), ds_arm9_reg(14));
+    }
     if (p) { memcpy(p, &v, n); return; }
     if ((a >> 24) == 4) { io9_wr(a, v, n); return; }
     if ((a >> 24) == 6) {
@@ -81,7 +95,7 @@ void mem_wr32(uint32_t a, uint32_t v) { escribe9(a, v, 4); }
 // ---- ARM7 --------------------------------------------------------------------
 static uint8_t *ptr7(uint32_t a) {
     switch (a >> 24) {
-    case 0x02: return g_main + (a & 0x3FFFFF);
+    case 0x02: return RAM_O_EXTRA(a);
     case 0x03: return a >= 0x03800000 ? wram7 + (a & 0xFFFF) : wram_arm7(a);
     case 0x04: return a >= 0x04800000 ? wifi + (a & 0xFFFF) : NULL;
     case 0x06: return vram7 + (a & 0x3FFFF);

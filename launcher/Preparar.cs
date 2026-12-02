@@ -26,7 +26,7 @@ using System.Windows;
 using System.Windows.Controls;
 
 partial class Launcher {
-    const string VERSION_NUM = "1.0.7";
+    const string VERSION_NUM = "1.1.0";
     const string REPO = "AlonsoTlol/DS-Kart-Recompiled";
 
     const string URL_PYTHON = "https://www.python.org/ftp/python/3.12.10/python-3.12.10-embed-amd64.zip";
@@ -38,7 +38,7 @@ partial class Launcher {
     static readonly string[] DEL_USUARIO = { "rom", "ajustes.ini", "partida.sav", "repeticiones", "build", "portada.mp4" };
 
     static readonly string[] RUNTIME = { "cpu", "memoria", "bios", "hilos", "ds", "video", "gpu3d", "gpu3d_gl", "ventana", "sonido",
-                                         "repeticion", "microfono", "wifi", "wfc", "wfc_servicios", "http", "discord", "main_mkds" };
+                                         "repeticion", "microfono", "wifi", "wfc", "wfc_servicios", "carrera8", "http", "discord", "main_mkds" };
     const string LIBRERIAS = "-lwinmm -lgdi32 -lopengl32 -luser32 -lxinput1_4 -lhid -lsetupapi -lws2_32 -liphlpapi -lole32 -lwinhttp";
 
     static volatile bool cancelado;
@@ -139,6 +139,8 @@ partial class Launcher {
             var b = Busca<ProgressBar>("PrepBarra");
             b.IsIndeterminate = fraccion < 0;
             if (fraccion >= 0) b.Value = fraccion * 100;
+            // el avance en número (por qué % va); sin número mientras no se sabe
+            Busca<TextBlock>("PrepPct").Text = fraccion >= 0 ? Math.Min(100, (int)Math.Round(fraccion * 100)) + " %" : "";
         }));
     }
 
@@ -146,6 +148,7 @@ partial class Launcher {
         Busca<FrameworkElement>("Preparando").Visibility = si ? Visibility.Visible : Visibility.Collapsed;
         if (titulo != null) Busca<TextBlock>("PrepTitulo").Text = titulo;
         Busca<Button>("PrepCancelar").IsEnabled = true;
+        if (si) Busca<TextBlock>("PrepPct").Text = "";
     }
 
     // Prepara el juego en segundo plano y, si sale bien, lo arranca
@@ -190,9 +193,10 @@ partial class Launcher {
                 // lo de antes ya no vale: se borra para que no se mezcle
                 if (Directory.Exists(Ruta("build", "obj"))) Directory.Delete(Ruta("build", "obj"), true);
                 File.Delete(Ruta("build", "preparado.txt"));
-                Progreso(T("Leyendo tu ROM…"), -1);
+                // el % de todo junto: leer y traducir hasta el 25, compilar hasta el 95, unir hasta el 100
+                Progreso(T("Leyendo tu ROM…"), 0.01);
                 Python("tools\\nds_rom.py rom\\mkds.nds extraido");
-                Progreso(T("Traduciendo el código del juego a C…"), -1);
+                Progreso(T("Traduciendo el código del juego a C…"), 0.05);
                 Python("tools\\traducir_mkds.py");
             }
             // trabajos de compilación: el código traducido (si toca) y los .c del runtime que hayan cambiado
@@ -220,8 +224,8 @@ partial class Launcher {
                 if (traducir || !antes.TryGetValue(k, out h) || h != ahora[k] || !File.Exists(Ruta(o)))
                     trabajos.Add(new[] { "runtime\\" + n + ".cpp", o, OPCIONES_CPP });
             }
-            Compila(trabajos);
-            Progreso(T("Uniendo las piezas…"), -1);
+            Compila(trabajos, traducir ? 0.25 : 0.02);
+            Progreso(T("Uniendo las piezas…"), 0.96);
             var objetos = new StringBuilder();
             foreach (string d in Directory.GetDirectories(Ruta("build", "obj")))
                 foreach (string o in Lista(d, "*.o"))
@@ -295,12 +299,12 @@ partial class Launcher {
     }
 
     // Compila en paralelo (un núcleo libre para que el PC no se quede tieso)
-    static void Compila(List<string[]> trabajos) {
+    static void Compila(List<string[]> trabajos, double ini) {  // ini: el % ya hecho antes (la barra va de ini a 0,95)
         if (trabajos.Count == 0) return;
         int hechos = 0, siguiente = 0;
         string fallo = null;
         int hilos = Math.Max(1, Math.Min(Environment.ProcessorCount - 1, 16));
-        Progreso(string.Format(T("Compilando… {0} de {1}"), 0, trabajos.Count), 0);
+        Progreso(string.Format(T("Compilando… {0} de {1}"), 0, trabajos.Count), ini);
         var lista = new List<Thread>();
         for (int k = 0; k < hilos; k++) {
             var t = new Thread(delegate() {
@@ -311,7 +315,7 @@ partial class Launcher {
                     try { Ejecuta(Clang(), "-O2 -w " + w[2] + " -c \"" + w[0] + "\" -o \"" + w[1] + "\"", true); }
                     catch (Exception ex) { if (fallo == null) fallo = ex.Message; return; }
                     int n = Interlocked.Increment(ref hechos);
-                    Progreso(string.Format(T("Compilando… {0} de {1}"), n, trabajos.Count), (double)n / trabajos.Count);
+                    Progreso(string.Format(T("Compilando… {0} de {1}"), n, trabajos.Count), ini + (0.95 - ini) * n / trabajos.Count);
                 }
             });
             t.IsBackground = true;

@@ -379,7 +379,7 @@ static void gp_datos(Con *c, uint16_t puerto, uint8_t *ent, int *nent) {
 // que el master entrega a la otra DS por QR2. Aquí se contesta a la DS como el master de GameSpy, pero la lista y los
 // mensajes salen y llegan del servidor de Cloudflare. Las peticiones van en dos hilos (tardan): uno para lo que pide
 // el juego y otro que se queda esperando a que lleguen mensajes (el servidor aguanta la petición hasta que hay alguno).
-#define VERSION_WFC "1"  // subirla si cambia algo que haga que dos juegos distintos no puedan jugar juntos
+#define VERSION_WFC "8"  // 1.1.0, online de 8: no se junta con las 1.0.x (de 4). Subirla si cambia algo que haga que dos juegos distintos no puedan jugar juntos
 #define SALAS_URL "https://dskart-salas.alontubecontacto.workers.dev"
 static const char clave_juego[] = "yeJ3x8";  // la clave secreta de mariokartds en GameSpy (está en el ARM9)
 int http_pide(const char *url, const char *cuerpo, char *r, int max, int espera);  // http.c
@@ -514,6 +514,153 @@ static struct {
 } qr;
 static struct { uint8_t d[1100]; int n, veces; uint64_t cuando; } a_la_ds[16];  // mensajes hasta que la DS los confirma
 static uint64_t ahora;
+
+// DEPURACIÓN: los envíos del server browser (SOC_Send en 0218E420). Devuelve 0: el parche no cambia nada.
+int traza_soc(int antes, uint32_t r0, uint32_t r1, uint32_t r2) {
+    static uint32_t largo;
+    if (antes >= 2) { WT("[soc] paso %d: r0 %d (%llu ms)\n", antes, (int)r0, (unsigned long long)ahora); return 0; }
+    if (antes) { largo = r2; return 0; }
+    extern uint8_t g_main[0x400000];
+    int32_t err;
+    memcpy(&err, g_main + (0x021B4E08 & 0x3FFFFF), 4);
+    if ((int32_t)r0 != (int32_t)largo) WT("[soc] envío de %u bytes: devuelve %d (errno %d, %llu ms)\n", largo, (int)r0, err, (unsigned long long)ahora);
+    return 0;
+}
+
+// ---- Online de 8: la sombra del control del online (ver tools/online8.py) ----
+// El control (*(0217D384)) tiene tablas por jugador de 4. El jugador i >= 4 va a la sombra, al sitio del i - 4.
+#define SOMBRA 0x02900000u      // en la memoria nueva (g_extra, memoria.c)
+#define SOMBRA_TAM 0x2000u      // lo que mide el control, de sobra
+static uint32_t control_online(void) {
+    extern uint8_t g_main[0x400000];
+    uint32_t n;
+    memcpy(&n, g_main + (0x0217D384 & 0x3FFFFF), 4);
+    return (n >> 24) == 0x02 && (n >> 23) == 4 ? n : 0;  // en la RAM de la DS
+}
+static void sombra_avisa(uint32_t i, uint32_t s) {  // una vez por tamaño de ficha, para saber qué tablas pasan por aquí
+    static uint32_t vistos[16];
+    for (int k = 0; k < 16; k++) {
+        if (vistos[k] == s) return;
+        if (!vistos[k]) { vistos[k] = s; WT("[online8] jugador %u en la sombra (ficha de 0x%X)\n", i, s); return; }
+    }
+}
+uint32_t sombra_base(uint32_t i, uint32_t s, uint32_t b) {  // mla: i * s + b (o s * i: el jugador es el pequeño)
+    if (i > s) { uint32_t t = i; i = s; s = t; }
+    if (i - 4 >= 4 || s < 8) return b;
+    uint32_t n = control_online();
+    if (!n || b - n >= SOMBRA_TAM) return b;
+    sombra_avisa(i, s);
+    return b - n + SOMBRA - 4 * s;
+}
+int sombra_ajusta(uint32_t *d, uint32_t b, uint32_t k) {  // mul: el producto (*d = i * k) se va a sumar a b
+    uint32_t v = *d;
+    if (v < 4 * k || v >= 8 * k || v % k) return 0;
+    uint32_t n = control_online();
+    if (!n || b - n >= SOMBRA_TAM) return 0;
+    sombra_avisa(v / k, k);
+    *d = v + SOMBRA - n - 4 * k;
+    return 0;
+}
+uint32_t sombra_dir(uint32_t ad, uint32_t tabla, uint32_t tam) {  // tabla pequeña (+tabla, 4 de tam) indexada por aid
+    uint32_t n = control_online();
+    if (!n) return ad;
+    uint32_t off = ad - n;
+    if (off < tabla + 4 * tam || off >= tabla + 8 * tam) return ad;
+    sombra_avisa((off - tabla) / tam, tam);
+    return SOMBRA + off - 4 * tam;
+}
+uint32_t o8_paso(void) {  // el paso de la sala del online (+1950 del control), 0 sin online
+    extern uint8_t g_main[0x400000];
+    uint32_t n = control_online(), s = 0;
+    if (n) memcpy(&s, g_main + (n & 0x3FFFFF) + 0x1950, 4);
+    return s;
+}
+// Cada segundo (ds.c): si con el online abierto el juego no llega a 55 fotogramas, se apunta en el registro, con lo
+// que tardó en montar la imagen y lo que esperó al 3D. Un jugador que va lento al cargar el circuito llega tarde a la
+// carrera y los demás lo dan por perdido (prueba del 22/11: 15,5 s en vez de 3,3).
+void o8_ritmo(uint32_t fotogramas, uint32_t video_ms, uint32_t video_max_ms, uint64_t ms) {
+    extern volatile uint32_t g_espera3d_ms;
+    uint32_t e3 = g_espera3d_ms;
+    g_espera3d_ms = 0;
+    if (!control_online() || fotogramas >= 55) return;
+    WT("[online8] lento: %u fotogramas en 1 s (paso %u; imagen %u ms, la más larga %u ms; esperando al 3D %u ms) (%llu ms)\n",
+       fotogramas, o8_paso(), video_ms, video_max_ms, e3, (unsigned long long)ms);
+}
+// La sala manda el mensaje de cada paso a un rival cada vez, por turnos (carrera8.py). o8_enviado apunta a quién se
+// ha mandado en el paso actual; o8_listo (donde el juego mira si han llegado los de todos) no deja pasar de paso,
+// con más de 4 jugadores, hasta haberlo mandado a todos los del grupo.
+static uint32_t env_paso = 0xFFFFFFFFu, env_mapa, env_yo = 0xFF;
+int o8_enviado(uint32_t aid, uint32_t buf) {
+    uint32_t p = o8_paso();
+    if (p != env_paso) { env_paso = p; env_mapa = 0; }
+    if (aid < 8) env_mapa |= 1u << aid;
+    uint32_t mem_rd8(uint32_t);
+    env_yo = mem_rd8(buf + 8);  // el aid propio va en el byte 8 del mensaje
+    return 0;
+}
+uint32_t o8_listo(uint32_t listo) {
+    uint32_t n = control_online();
+    if (!listo || !n || env_yo > 7) return listo;
+    uint32_t mem_rd8(uint32_t);
+    uint32_t mapa = mem_rd8(n + 0x1F55), k = 0;
+    for (uint32_t m = mapa; m; m &= m - 1) k++;
+    if (k <= 4) return listo;
+    uint32_t falta = mapa & ~(1u << env_yo);
+    if (o8_paso() != env_paso) return 0;  // aún no ha mandado nada en este paso
+    if ((env_mapa & falta) != falta) {
+        static uint32_t avisado;
+        if (avisado++ < 200) WT("[online8] paso %u: listo, pero falta mandarlo a %02X\n", env_paso, falta & ~env_mapa);
+        return 0;
+    }
+    return listo;
+}
+// DEPURACIÓN: al elegir el circuito (02121C60), el voto que esta consola ve de cada jugador (ficha +1E48; los
+// aids 4-7 en la sombra), el mapa de aids, el número de empatados y el elegido. Todas tienen que ver lo mismo.
+int o8_elegido(uint32_t circuito, uint32_t empates) {
+    uint32_t n = control_online(), mem_rd8(uint32_t), mem_rd32(uint32_t);
+    if (!n) return 0;
+    uint32_t mapa = mem_rd8(n + 0x1F55);
+    WT("[online8] votos (mapa %02X):", mapa);
+    for (uint32_t i = 0; i < 8; i++)
+        if (mapa & (1u << i)) WT(" %u:%u", i, mem_rd32((i < 4 ? n : SOMBRA - 4 * 0x44) + 0x1E48 + i * 0x44));
+    WT(" -> %u empatados, sale %u\n", empates, circuito);
+    return 0;
+}
+uint32_t o8_minimo(void) {  // jugadores con los que se cierra la búsqueda (el juego: 2); MKDS_O8_MIN para probar
+    const char *e = getenv("MKDS_O8_MIN");
+    int n = e ? atoi(e) : 2;
+    return n >= 2 && n <= 8 ? (uint32_t)n : 2u;
+}
+uint32_t o8_espera(uint32_t juego) {  // ms hasta cerrar el grupo con los que haya; MKDS_O8_ESPERA para probar
+    const char *e = getenv("MKDS_O8_ESPERA");
+    WT("[online8] espera de la búsqueda: el juego pone %u ms%s%s\n", juego, e ? ", se usa " : "", e ? e : "");
+    return e ? (uint32_t)atoi(e) : juego;
+}
+int traza_o8(int que, uint32_t r0, uint32_t r1, uint32_t r2) {  // DEPURACIÓN: envíos y recepciones del juego
+    static const char *q[] = {"", "manda", "búfer", "recibe"};
+    uint32_t tipo = 0;
+    extern uint8_t g_main[0x400000], g_extra[0x200000];
+    if (que != 2 && (r1 >> 23) == 4) memcpy(&tipo, g_main + (r1 & 0x3FFFFF), 4);
+    else if (que != 2 && (r1 >> 23) == 5) memcpy(&tipo, g_extra + (r1 & 0x1FFFFF), 4);
+    WT("[online8] %s aid %u, %08X, %u bytes, tipo %u (%llu ms)\n", q[que], r0, r1, r2, tipo, (unsigned long long)ahora);
+    uint32_t ds_arm9_reg(int r);  // ds.c: desde dónde se llama (la primera vez de cada sitio)
+    static uint32_t lr_visto[32];
+    uint32_t lr = ds_arm9_reg(14);
+    for (int i = 0; i < 32; i++) {
+        if (lr_visto[i] == lr) break;
+        if (!lr_visto[i]) { lr_visto[i] = lr; WT("[online8]   (%s desde %08X)\n", q[que], lr); break; }
+    }
+    return 0;
+}
+int sombra_borra(uint32_t dst, uint32_t val, uint32_t len) {  // MI_CpuFill8 en el control: lo mismo en la sombra
+    extern uint8_t g_extra[0x200000];
+    uint32_t n = control_online();
+    if (!n || dst - n >= SOMBRA_TAM) return 0;
+    uint32_t off = dst - n;
+    if (len > SOMBRA_TAM - off) len = SOMBRA_TAM - off;
+    memset(g_extra + (SOMBRA & 0x1FFFFF) + off, (int)(val & 0xFF), len);
+    return 0;
+}
 
 static void qr_envia(uint8_t tipo, const uint8_t *d, int n) {
     uint8_t b[1200];
@@ -763,7 +910,7 @@ typedef struct {
     Cripto cr;
     char campos[512], filtro[1024];
 } Sb;
-static Sb *sbs[4];
+static Sb *sbs[16];
 
 static void sb_envia(Sb *s, const uint8_t *d, int n) {
     uint8_t *b = malloc((size_t)n + 32);
@@ -893,7 +1040,7 @@ static void sb_datos(Con *c, uint8_t *ent, int *nent) {
 // están las dos, el servidor le dice a cada una dónde está la otra (CONNECT). Aquí los dos lados se juntan en el
 // servidor de Cloudflare y, como en la red virtual no hay NAT, la dirección es la IP virtual y el puerto de la partida.
 static const uint8_t nn_magia[6] = {0xFD, 0xFC, 0x1E, 0x66, 0x6A, 0xB2};
-static struct { uint8_t cab[12]; uint16_t puerto; int veces; uint64_t cuando; uint32_t vip; uint16_t su_puerto; } nns[4];
+static struct { uint8_t cab[12]; uint16_t puerto; int veces; uint64_t cuando; uint32_t vip; uint16_t su_puerto; } nns[16];
 
 static void natneg(uint16_t po, const uint8_t *d, int n) {
     if (n < 12 || memcmp(d, nn_magia, 6)) return;
@@ -908,9 +1055,9 @@ static void natneg(uint16_t po, const uint8_t *d, int n) {
         memcpy(r + 14, "\xFF\xFF\x6D\x16\xB5\x7D\xEA", 7);
         wfc_udp_a_la_ds(IP_WFC, 27901, po, r, 21);
         if (d[12] != (d[14] ? 0 : 1)) return;  // solo cuenta el que sale del socket de la partida
-        for (int i = 0; i < 4; i++) if (nns[i].puerto && !memcmp(nns[i].cab + 8, d + 8, 4)) return;  // ya pedido
+        for (int i = 0; i < 16; i++) if (nns[i].puerto && !memcmp(nns[i].cab + 8, d + 8, 4)) return;  // ya pedido
         int i = 0;
-        for (int k = 1; k < 4; k++) if (nns[k].cuando < nns[i].cuando) i = k;
+        for (int k = 1; k < 16; k++) if (nns[k].cuando < nns[i].cuando) i = k;
         memset(&nns[i], 0, sizeof nns[i]);
         memcpy(nns[i].cab, d, 12);
         nns[i].puerto = po;
@@ -921,7 +1068,7 @@ static void natneg(uint16_t po, const uint8_t *d, int n) {
         return;
     }
     case 0x06:  // CONNECT_ACK
-        for (int i = 0; i < 4; i++) if (!memcmp(nns[i].cab + 8, d + 8, 4)) nns[i].veces = 99;
+        for (int i = 0; i < 16; i++) if (!memcmp(nns[i].cab + 8, d + 8, 4)) nns[i].veces = 99;
         return;
     case 0x0A:  // ADDRESS_CHECK: la dirección "pública" es la de la red virtual
         if (n < 15) return;
@@ -944,7 +1091,7 @@ static void natneg(uint16_t po, const uint8_t *d, int n) {
 }
 
 static void natneg_atiende(void) {  // CONNECT a la DS hasta que conteste
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < 16; i++) {
         if (!nns[i].vip || nns[i].veces >= 5 || ahora - nns[i].cuando < 500) continue;
         nns[i].veces++;
         nns[i].cuando = ahora;
@@ -967,7 +1114,7 @@ void wfc_servicio_abre(Con *c, uint16_t puerto) {
         Sb *s = calloc(1, sizeof *s);
         s->con = c;
         *wfc_con_datos(c) = s;
-        for (int i = 0; i < 4; i++) if (!sbs[i]) { sbs[i] = s; break; }
+        for (int i = 0; i < 16; i++) if (!sbs[i]) { sbs[i] = s; break; }
     }
     if (puerto == 29900) {
         Gpcm *s = calloc(1, sizeof *s);
@@ -992,7 +1139,7 @@ void wfc_servicio_datos(Con *c, uint16_t puerto, uint8_t *ent, int *nent) {
 }
 
 void wfc_servicio_cierra(Con *c) {
-    for (int i = 0; i < 4; i++)
+    for (int i = 0; i < 16; i++)
         if (sbs[i] && sbs[i]->con == c) sbs[i] = NULL;  // (el Sb lo libera wfc.c: son sus datos)
 }
 
@@ -1006,14 +1153,155 @@ void wfc_servicio_udp(uint16_t po, uint16_t pd, const uint8_t *d, int n) {
 
 void wfc_servicio_atiende(uint64_t ms) {
     ahora = ms;
+    if (wfc_traza > 0) {  // DEPURACIÓN online de 8: el estado del online del juego (control en 0217D384)
+        extern uint8_t g_main[0x400000];
+        static uint8_t antes[24];
+        uint32_t n = control_online();
+        if (n) {
+            uint8_t a[24];
+            const uint8_t *p = g_main + (n & 0x3FFFFF);
+            memcpy(a, p + 0x18E8, 4);        // estado de la búsqueda
+            memcpy(a + 4, p + 0x1950, 4);    // paso de la sala
+            memcpy(a + 8, p + 0x19AA, 4);    // mapas: enviar, recibido, ..., listo
+            memcpy(a + 12, p + 0x1F52, 5);   // conexiones, ..., mapa de aids, +1F56
+            memcpy(a + 17, p + 0x1F4E, 4);   // orden de los 4 primeros
+            a[21] = a[22] = a[23] = 0;
+            {  // DEPURACIÓN: el generador de números al azar de la sala (+1954: estado de 64 bits), con el que se
+               // desempatan los votos del circuito; tiene que ser el mismo en todas las consolas
+                static uint32_t r_ant[2], p_ant;
+                uint32_t r[2], ps;
+                memcpy(r, p + 0x1954, 8); memcpy(&ps, p + 0x1950, 4);
+                if (ps != p_ant || r[0] != r_ant[0] || r[1] != r_ant[1])
+                    WT("[online8] azar %08X%08X (paso %u) (%llu ms)\n", r[1], r[0], ps, (unsigned long long)ms);
+                memcpy(r_ant, r, 8); p_ant = ps;
+            }
+            if (memcmp(a, antes, sizeof a)) {
+                uint32_t e, s;
+                memcpy(&e, a, 4); memcpy(&s, a + 4, 4);
+                WT("[online8] estado %u paso %u mapas %02X %02X %02X %02X  con %u %u %u aids %02X %02X  orden %d %d %d %d (%llu ms)\n",
+                   e, s, a[8], a[9], a[10], a[11], a[12], a[13], a[14], a[15], a[16], (int8_t)a[17], (int8_t)a[18],
+                   (int8_t)a[19], (int8_t)a[20], (unsigned long long)ms);
+                memcpy(antes, a, sizeof a);
+            }
+            // quién ve a quién entre carreras (pasos 5-8): cada jugador manda en su ficha (+1E10 + aid*0x44, +0A) el
+            // mapa de aids con los que está conectado; 02122B14 cruza los de todos y al que falte en alguno lo da por
+            // perdido (+1F56). Y el contador de cada uno sin noticias suyas (+1984, a los 300 se le da por perdido).
+            uint32_t paso, mapa = p[0x1F55];
+            memcpy(&paso, p + 0x1950, 4);
+            if (paso >= 5 && paso <= 9) {
+                uint32_t mem_rd8(uint32_t), mem_rd32(uint32_t);
+                static uint8_t ven_antes[8];
+                static uint32_t avisado;
+                uint8_t ven[8] = {0};
+                for (uint32_t i = 0; i < 8; i++)
+                    if (mapa & (1u << i))
+                        ven[i] = (uint8_t)mem_rd8(i < 4 ? n + 0x1E1Au + i * 0x44u : SOMBRA + 0x1E1Au + (i - 4) * 0x44u);
+                uint32_t sin[8], tarde = 0;
+                for (uint32_t i = 0; i < 8; i++) {
+                    sin[i] = (mapa & (1u << i)) ? mem_rd32(sombra_dir(n + 0x1984u + i * 4u, 0x1984u, 4)) : 0;
+                    if (sin[i] > 120 && sin[i] < 100000) tarde |= 1u << i;
+                }
+                if (memcmp(ven, ven_antes, 8) || (tarde & ~avisado)) {
+                    WT("[online8] ven (paso %u, mapa %02X, perdidos %02X):", paso, mapa, p[0x1F56]);
+                    for (uint32_t i = 0; i < 8; i++)
+                        if (mapa & (1u << i)) WT(" %u:%02X/%u", i, ven[i], sin[i]);
+                    WT(" (%llu ms)\n", (unsigned long long)ms);
+                    memcpy(ven_antes, ven, 8);
+                }
+                avisado = tarde;
+            }
+        }
+        {  // la configuración de la carrera (*(02174E1C)): +10C mi índice, +10D jugadores, 8 karts de 0x18 (+8 tipo)
+            static uint8_t ant3[2 + 8 * 3];
+            uint32_t c;
+            memcpy(&c, g_main + (0x02174E1C & 0x3FFFFF), 4);
+            if ((c >> 24) == 2) {
+                const uint8_t *q = g_main + (c & 0x3FFFFF);
+                static uint32_t circuito_ant = 0xFFFFFFFF;  // DEPURACIÓN: el circuito elegido (+D0)
+                uint32_t circuito;
+                memcpy(&circuito, q + 0xD0, 4);
+                if (circuito != circuito_ant && circuito < 64) {
+                    WT("[online8] circuito %u (%llu ms)\n", circuito, (unsigned long long)ms);
+                    { void c8_montones(void); c8_montones(); }
+                    circuito_ant = circuito;
+                }
+                uint8_t b[sizeof ant3];
+                b[0] = q[0x10C]; b[1] = q[0x10D];
+                for (int i = 0; i < 8; i++) { b[2 + 3 * i] = q[i * 0x18]; b[3 + 3 * i] = q[i * 0x18 + 4]; b[4 + 3 * i] = q[i * 0x18 + 8]; }
+                if (memcmp(b, ant3, sizeof b)) {
+                    char t[8 * 12 + 1];
+                    for (int i = 0; i < 8; i++) sprintf(t + 12 * i, "%02X/%02X/%02X    ", b[2 + 3 * i], b[3 + 3 * i], b[4 + 3 * i]);
+                    WT("[online8] carrera: yo %u, jugadores %u, karts (+0/+4/+8): %s(%llu ms)\n", b[0], b[1], t,
+                       (unsigned long long)ms);
+                    memcpy(ant3, b, sizeof b);
+                    // DEPURACIÓN: las fichas del online de cada aid (Net+1E10 + aid*0x44; los 4-7 en la sombra):
+                    // +30 personaje, +34 kart, +38 voto; y el orden de +1F4E
+                    uint32_t net = control_online();
+                    if (net) {
+                        extern uint8_t g_extra[0x200000];
+                        char u[8 * 24 + 1];
+                        int k = 0;
+                        for (int a = 0; a < 8; a++) {
+                            const uint8_t *f = a < 4 ? g_main + ((net + 0x1E10 + a * 0x44) & 0x3FFFFF)
+                                                     : g_extra + ((SOMBRA + 0x1E10 + (a - 4) * 0x44) & 0x1FFFFF);
+                            const uint8_t *o = a < 4 ? g_main + ((net + 0x1F4E + a) & 0x3FFFFF)
+                                                     : g_extra + ((SOMBRA + 0x1F4E + (a - 4)) & 0x1FFFFF);
+                            int32_t pj, ka;
+                            memcpy(&pj, f + 0x30, 4); memcpy(&ka, f + 0x34, 4);
+                            k += snprintf(u + k, sizeof u - k, " %d:%d/%d(o%d)", a, (int)pj, (int)ka, (int8_t)*o);
+                        }
+                        WT("[online8] fichas (personaje/kart, orden):%s\n", u);
+                    }
+                }
+            }
+        }
+        {  // y el control del DWC (021B54C8) y el de la búsqueda (021B566C): dónde están y sus primeros bytes
+            static uint8_t ant2[0x44];
+            uint32_t d, m;
+            memcpy(&d, g_main + (0x021B54C8 & 0x3FFFFF), 4);
+            memcpy(&m, g_main + (0x021B566C & 0x3FFFFF), 4);
+            if ((d >> 24) == 2 && (d >> 23) == 4) {
+                uint8_t b[0x44];
+                memcpy(b, g_main + (d & 0x3FFFFF) + 0x20, 0x40);
+                memcpy(b + 0x40, &m, 4);
+                if (memcmp(b, ant2, sizeof b)) {
+                    char t[0x40 * 3 + 1];
+                    for (int i = 0; i < 0x40; i++) sprintf(t + 3 * i, "%02X ", b[i]);
+                    WT("[online8] DWC %08X (busqueda %08X) +20: %s(%llu ms)\n", d, m, t, (unsigned long long)ms);
+                    memcpy(ant2, b, sizeof b);
+                }
+            }
+        }
+    }
+    {  // el último error del DWC, y al empezar a buscar partida lo que se pida va a la memoria nueva (traducir_mkds.py)
+        extern uint8_t g_main[0x400000];
+        static uint32_t err_a, err_c;
+        extern uint32_t g_dwc_extra;
+        uint32_t e0, e1, c;
+        memcpy(&c, g_main + (0x021B566C & 0x3FFFFF), 4);
+        if ((c >> 24) == 0x02 && (c >> 20) != 0x028) {
+            uint32_t est;
+            memcpy(&est, g_main + ((c + 0x198) & 0x3FFFFF), 4);
+            if (est) g_dwc_extra = 1;
+        }
+        memcpy(&e0, g_main + (0x021B5650 & 0x3FFFFF), 4);
+        memcpy(&e1, g_main + (0x021B5654 & 0x3FFFFF), 4);
+        if (e0 != err_a || e1 != err_c) {
+            WT("[wfc] error del DWC: tipo %u, código %d (%llu ms)\n", e0, (int)e1, (unsigned long long)ms);
+            err_a = e0;
+            err_c = e1;
+        }
+    }
     if (wfc_traza > 0) {  // depuración: el estado de la búsqueda de partida del DWC (+0x198 de su control, en 021B566C)
         extern uint8_t g_main[0x400000];
         static int antes = -1, antes_n = -1;
         uint32_t p, e;
         memcpy(&p, g_main + (0x021B566C & 0x3FFFFF), 4);
+        extern uint8_t g_extra[0x200000];
         if ((p >> 24) == 0x02) {
-            memcpy(&e, g_main + ((p + 0x198) & 0x3FFFFF), 4);
-            int n = g_main[(p + 0xD) & 0x3FFFFF];  // los conectados
+            uint8_t *q = (p >> 20) == 0x028 ? g_extra + (p & 0x1FFFFF) : g_main + (p & 0x3FFFFF);
+            memcpy(&e, q + 0x198, 4);
+            int n = q[0xD];  // los conectados
             if ((int)e != antes || n != antes_n)
                 WT("[wfc] DWC: estado %d -> %d, conectados %d (%llu ms)\n", antes, (int)e, n, (unsigned long long)ms);
             antes = (int)e;
@@ -1032,7 +1320,7 @@ void wfc_servicio_atiende(uint64_t ms) {
     entrantes = NULL;
     LeaveCriticalSection(&cs_ms);
     if (l) {
-        for (int i = 0; i < 4; i++) if (sbs[i] && sbs[i]->esperando) { sbs[i]->esperando = 0; sb_lista(sbs[i], l); }
+        for (int i = 0; i < 16; i++) if (sbs[i] && sbs[i]->esperando) { sbs[i]->esperando = 0; sb_lista(sbs[i], l); }
         free(l);
     }
     for (const char *p = m; p && *p; p = strchr(p, '\n') ? strchr(p, '\n') + 1 : NULL) {  // mensajes de otras DS
@@ -1041,7 +1329,7 @@ void wfc_servicio_atiende(uint64_t ms) {
         unsigned cookie;
         if (sscanf(p, "n %X %19s %d %19s %d %19s %d", &cookie, vip, &puerto, ip, &ipp, ipl, &iplp) == 7) {  // natneg
             wfc_tunel_pon(txt_ip(vip), txt_ip(ip), (uint16_t)ipp, txt_ip(ipl), (uint16_t)iplp);
-            for (int i = 0; i < 4; i++)
+            for (int i = 0; i < 16; i++)
                 if (nns[i].puerto && g32(nns[i].cab + 8) == cookie) {
                     nns[i].vip = txt_ip(vip);
                     nns[i].su_puerto = (uint16_t)puerto;

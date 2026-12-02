@@ -22,7 +22,7 @@ sh launcher/compilar.sh
 comun() {
     mkdir -p "$1/tools" "$1/runtime"
     cp LICENSE faltan.txt faltan7.txt "$1/"
-    cp tools/nds_rom.py tools/recomp.py tools/traducir_mkds.py "$1/tools/"
+    cp tools/nds_rom.py tools/recomp.py tools/traducir_mkds.py tools/online8.py tools/carrera8.py tools/parches8.json "$1/tools/"
     cp runtime/*.c runtime/*.cpp runtime/*.h "$1/runtime/" && cp -r runtime/imgui "$1/runtime/"  # el menú (Dear ImGui)
 }
 empaqueta() {  # sistema

@@ -38,6 +38,14 @@ extern uint8_t g_main[0x400000];
 
 static const uint8_t mac_ap[6] = {0x02, 0x44, 0x53, 0x4B, 0x52, 0x01};  // la misma que en wifi.c
 int wfc_traza = -1;
+FILE *wfc_salida(void) {
+    static FILE *f;
+    static int mirado, a_stderr;
+    if (!mirado) { mirado = 1; a_stderr = getenv("MKDS_WIFI_LOG") != NULL; }
+    if (a_stderr) return stderr;
+    if (!f) f = fopen("online_registro.txt", "w");
+    return f ? f : stderr;
+}
 uint32_t wfc_ip_ds;
 static uint64_t ahora_ms;
 static void tunel_abre(void);
@@ -285,6 +293,11 @@ static void tcp(uint32_t ipo, uint32_t ipd, const uint8_t *t, int n) {
     if (tcp_traza) fprintf(stderr, "[tcp] <- DS %u->%u seq %08X ack %08X fl %02X n %d\n", g16(t), g16(t + 2), g32(t + 4), g32(t + 8), t[13], n - hl);
     const uint8_t *d = t + hl;
     int nd = n - hl;
+    if (tcp_traza && pd == 28910 && nd > 0) {
+        fprintf(stderr, "[tcp] sb %u seq %08X:", po, seq);
+        for (int i = 0; i < nd; i++) fprintf(stderr, " %02X", d[i]);
+        fprintf(stderr, "\n");
+    }
     Con *c = NULL;
     for (int i = 0; i < NCON; i++)
         if (cons[i].usada && cons[i].po == po && cons[i].pd == pd && cons[i].ipd == ipd) c = &cons[i];
@@ -424,7 +437,8 @@ static void udp(uint32_t ipo, uint32_t ipd, const uint8_t *u, int n) {
 static void parchea_https(void);
 
 static void inicia(void) {
-    if (wfc_traza < 0) wfc_traza = getenv("MKDS_WIFI_LOG") != NULL;
+    // la traza: MKDS_WIFI_LOG (a la consola) o MKDS_REGISTRO_ONLINE (a online_registro.txt, las copias de prueba)
+    if (wfc_traza < 0) wfc_traza = getenv("MKDS_WIFI_LOG") != NULL || getenv("MKDS_REGISTRO_ONLINE") != NULL;
     tcp_traza = getenv("MKDS_TCP_LOG") != NULL;
     if (!wfc_ip_ds) {  // la IP de esta DS en la red virtual: al azar (que coincidan dos es casi imposible)
 #ifdef _WIN32

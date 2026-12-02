@@ -34,5 +34,8 @@ Launcher.old.exe
 servidor/.wrangler/
 servidor/node_modules/
 wfc_perfil.txt
+build_cuenta/
+generado_cuenta/
+build_vram/
 publicar/*.AppImage
 !linux/appimage/herramientas/

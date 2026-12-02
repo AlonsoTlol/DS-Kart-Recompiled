@@ -63,6 +63,12 @@ static inline DWORD GetTickCount(void) {
     QueryPerformanceCounter(&t);
     return (DWORD)(t.QuadPart / 1000000);
 }
+static inline uint64_t GetTickCount64(void) {  // (solo lo usan herramientas de pruebas: MKDS_VUELCA_VRAM...)
+    LARGE_INTEGER t;
+    QueryPerformanceCounter(&t);
+    return (uint64_t)(t.QuadPart / 1000000);
+}
+#define YieldProcessor() do { } while (0)
 static inline void Sleep(DWORD ms) {
     struct timespec ts = {(time_t)(ms / 1000), (long)(ms % 1000) * 1000000};
     while (nanosleep(&ts, &ts) && errno == EINTR) {}

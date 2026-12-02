@@ -47,13 +47,18 @@ static int ioctlsocket(SOCKET s, long orden, u_long *v) {
 #include <stdlib.h>
 #include <string.h>
 
-extern uint8_t g_main[0x400000];
+extern uint8_t g_main[0x400000], g_extra[0x200000];
+extern uint32_t g_dwc_extra;
+static inline uint8_t *dsram(uint32_t a) {
+    return a & 0x800000 ? g_extra + (a & 0x1FFFFF) : g_main + (a & 0x3FFFFF);
+}
+static inline int es_ram(uint32_t a) { return (a >> 24) == 0x02; }
 void fifo_a_arm9(uint32_t v);
 
-static uint16_t lee16(uint32_t a) { uint16_t v; memcpy(&v, g_main + (a & 0x3FFFFF), 2); return v; }
-static uint32_t lee32(uint32_t a) { uint32_t v; memcpy(&v, g_main + (a & 0x3FFFFF), 4); return v; }
-static void pon16(uint32_t a, uint16_t v) { memcpy(g_main + (a & 0x3FFFFF), &v, 2); }
-static void pon32(uint32_t a, uint32_t v) { memcpy(g_main + (a & 0x3FFFFF), &v, 4); }
+static uint16_t lee16(uint32_t a) { uint16_t v; memcpy(&v, dsram(a), 2); return v; }
+static uint32_t lee32(uint32_t a) { uint32_t v; memcpy(&v, dsram(a), 4); return v; }
+static void pon16(uint32_t a, uint16_t v) { memcpy(dsram(a), &v, 2); }
+static void pon32(uint32_t a, uint32_t v) { memcpy(dsram(a), &v, 4); }
 
 static uint32_t buf7, estado, respuestas;  // los tres búferes que da INITIALIZE
 static int siguiente;
@@ -112,11 +117,11 @@ static uint32_t bufer_respuesta(void) {
     for (int k = 0; k < 3; k++) {
         uint32_t b = buf7 + 0x100u * (uint32_t)orden[k];
         if (lee16(b) & 0x8000) {
-            memset(g_main + (b & 0x3FFFFF), 0, 0x100);
+            memset(dsram(b), 0, 0x100);
             return b;
         }
     }
-    memset(g_main + (respuestas & 0x3FFFFF), 0, 0x100);  // todos ocupados: el del ARM9
+    memset(dsram(respuestas), 0, 0x100);  // todos ocupados: el del ARM9
     return respuestas;
 }
 
@@ -184,9 +189,9 @@ static void entrega_datos(void) {
         uint32_t zona = mp_recibe + mitad * (uint32_t)k;
         uint16_t largo = q->largo;
         if (largo > mitad) largo = (uint16_t)mitad;
-        memcpy(g_main + (zona & 0x3FFFFF), q->datos, largo);
+        memcpy(dsram(zona), q->datos, largo);
         uint32_t c = buf7 + 0x100u * (uint32_t)k;
-        memset(g_main + (c & 0x3FFFFF), 0, 0x100);
+        memset(dsram(c), 0, 0x100);
         pon16(c, 0x82);
         pon16(c + 4, 0x15);
         pon16(c + 6, q->puerto);
@@ -194,7 +199,7 @@ static void entrega_datos(void) {
         pon32(c + 0xC, zona);
         pon16(c + 0x10, largo);
         pon16(c + 0x12, q->aid);
-        memcpy(g_main + ((c + 0x14) & 0x3FFFFF), q->mac, 6);
+        memcpy(dsram((c + 0x14)), q->mac, 6);
         pon16(c + 0x20, (uint16_t)(estado ? lee16(estado + ST_AID) : 0));
         responde(c);
         cola_ini = (cola_ini + 1) % 32;
@@ -641,14 +646,14 @@ static void envia_a_la_sala(const uint8_t *b, int n) {
 static void anuncia(void) {
     uint8_t b[256];
     int n = cabecera(b, ANUNCIO);
-    memcpy(b + n, g_main + (param_padre & 0x3FFFFF), 0x40);
+    memcpy(b + n, dsram(param_padre), 0x40);
     n += 0x40;
     uint32_t info;
     memcpy(&info, b + 14, 4);
     int largo = b[14 + 4] | b[14 + 5] << 8;
     if (largo > 112) largo = 112;
     b[n++] = (uint8_t)largo;
-    if ((info & 0xFF000000) == 0x02000000) memcpy(b + n, g_main + (info & 0x3FFFFF), (size_t)largo);
+    if (es_ram(info)) memcpy(b + n, dsram(info), (size_t)largo);
     n += largo;
     envia_a_todos(b, n);
 }
@@ -856,7 +861,7 @@ int wifi_ds_paso(uint32_t info, uint32_t envio, uint32_t recibe) {
     // mis datos para el siguiente paso, con 'adelanto' de ventaja (uno por llamada: el juego no avanza sin leer)
     if (dsh.hechos <= dsh.leidos + (uint32_t)dsh.adelanto) {
         int k = ds_hueco(dsh.hechos);
-        memcpy(dsh.datos[k][dsh.aid], g_main + (envio & 0x3FFFFF), (size_t)dsh.largo);
+        memcpy(dsh.datos[k][dsh.aid], dsram(envio), (size_t)dsh.largo);
         dsh.recibido[k] |= (uint16_t)(1u << dsh.aid);
         dsh.hechos++;
     }
@@ -883,7 +888,7 @@ int wifi_ds_paso(uint32_t info, uint32_t envio, uint32_t recibe) {
         return 5;
     }
     espera_desde = 0;
-    uint8_t *p = g_main + (recibe & 0x3FFFFF);
+    uint8_t *p = dsram(recibe);
     memset(p, 0, 0x200);
     pon16(recibe, dsh.bitmap);
     pon16(recibe + 2, dsh.cerrado_con[k]);
@@ -985,9 +990,9 @@ static void red_atiende(void) {
                 uint32_t c = bufer_respuesta();
                 pon16(c, 0x08);
                 pon16(c + 8, 7);
-                memcpy(g_main + ((c + 0xA) & 0x3FFFFF), mac, 6);
+                memcpy(dsram((c + 0xA)), mac, 6);
                 pon16(c + 0x10, (uint16_t)aid);
-                memcpy(g_main + ((c + 0x14) & 0x3FFFFF), b + 14, 24);
+                memcpy(dsram((c + 0x14)), b + 14, 24);
                 responde(c);
                 break;
             }
@@ -1009,7 +1014,7 @@ static void red_atiende(void) {
                 pon16(c, 0x0C);
                 pon16(c + 8, 7);
                 pon16(c + 0xA, (uint16_t)mi_aid);
-                memcpy(g_main + ((c + 0xC) & 0x3FFFFF), mac, 6);
+                memcpy(dsram((c + 0xC)), mac, 6);
                 pon16(c + 0x10, (uint16_t)mi_aid);
                 responde(c);
                 break;
@@ -1042,7 +1047,7 @@ static void red_atiende(void) {
                         uint32_t c = bufer_respuesta();  // al juego: estado 9 (desconectado)
                         pon16(c, 0x08);
                         pon16(c + 8, 9);
-                        memcpy(g_main + ((c + 0xA) & 0x3FFFFF), mac, 6);
+                        memcpy(dsram((c + 0xA)), mac, 6);
                         pon16(c + 0x10, (uint16_t)i);
                         responde(c);
                     }
@@ -1056,7 +1061,7 @@ static void red_atiende(void) {
 
 // WMBssDesc (0xC0) de un grupo, como lo daría el chip: el juego mira ggid (+44), atributo (+4B) y tgid (+48)
 static void pon_bss(uint32_t d, const Grupo *G, uint16_t ch) {
-    uint8_t *p = g_main + (d & 0x3FFFFF);
+    uint8_t *p = dsram(d);
     memset(p, 0, 0xC0);
     int gi = 0x10 + G->info_largo;  // WMGameInfo: 16 bytes fijos + userGameInfo
     uint16_t v;
@@ -1117,7 +1122,7 @@ static void entrega_dcf(void) {
             continue;
         }
         uint32_t z = dcf_recibe + mitad * (uint32_t)k;
-        uint8_t *r = g_main + (z & 0x3FFFFF);
+        uint8_t *r = dsram(z);
         memset(r, 0, 0x2C);
         uint16_t v = (uint16_t)pendiente;
         memcpy(r + 6, &v, 2);
@@ -1126,7 +1131,7 @@ static void entrega_dcf(void) {
         memcpy(r + 0x1E, mac_ap, 6);
         memcpy(r + 0x2C, t, (size_t)pendiente);
         uint32_t c = buf7 + 0x100u * (uint32_t)k;
-        memset(g_main + (c & 0x3FFFFF), 0, 0x100);
+        memset(dsram(c), 0, 0x100);
         pon16(c, 0x11);
         pon16(c + 4, 15);
         pon32(c + 8, z);
@@ -1137,7 +1142,7 @@ static void entrega_dcf(void) {
 
 // WMBssDesc de un punto de acceso normal (sin WMGameInfo)
 static void pon_bss_ap(uint32_t d, uint16_t ch) {
-    uint8_t *p = g_main + (d & 0x3FFFFF);
+    uint8_t *p = dsram(d);
     memset(p, 0, 0x40);
     uint16_t v;
     v = 0x40 / 2; memcpy(p + 0x00, &v, 2);   // largo en medias palabras
@@ -1214,6 +1219,7 @@ int wifi_orden(uint32_t dir) {
         responde_simple(api, 0);
         break;
     case 0x04: case 0x06:  // DISABLE, POWER_OFF
+        g_dwc_extra = 0;
         pon_estado(api == 4 ? READY : STOP);
         responde_simple(api, 0);
         break;
@@ -1239,9 +1245,9 @@ int wifi_orden(uint32_t dir) {
             if (!G->visto || ms_ahora - G->visto > 3000 || (canal && su_canal && su_canal != canal)) continue;
             turno = (turno + k + 1) % 4;
             uint32_t bss = p[0];
-            if ((bss & 0xFF000000) == 0x02000000) pon_bss(bss, G, canal ? canal : su_canal);
+            if (es_ram(bss)) pon_bss(bss, G, canal ? canal : su_canal);
             pon16(b + 8, PARENT_FOUND);
-            memcpy(g_main + ((b + 0xA) & 0x3FFFFF), G->mac, 6);
+            memcpy(dsram((b + 0xA)), G->mac, 6);
             pon16(b + 0x12, 3);  // calidad del enlace
             if (traza) fprintf(stderr, "[wifi] búsqueda en el canal %u: grupo encontrado\n", canal);
             break;
@@ -1268,8 +1274,8 @@ int wifi_orden(uint32_t dir) {
     case 0x12: {  // SET_DCF_DATA: +4 MAC de destino (6 bytes), +C datos, +10 largo (lo de dentro de la trama 802.11)
         uint32_t datos = p[2];
         int largo = (int)(p[3] & 0xFFFF);
-        if ((datos & 0xFF000000) == 0x02000000 && largo > 0 && largo <= 2048)
-            wfc_envia(g_main + (datos & 0x3FFFFF), largo);
+        if (es_ram(datos) && largo > 0 && largo <= 2048)
+            wfc_envia(dsram(datos), largo);
         responde_simple(api, 0);
         break;
     }
@@ -1293,7 +1299,7 @@ int wifi_orden(uint32_t dir) {
         pon16(b + 8, PARENT_NOT_FOUND);
         pon16(b + 0xA, canales);
         uint32_t bss = p[0];
-        if ((bss & 0xFF000000) == 0x02000000 && (canales & (1u << (CANAL_AP - 1)))) {
+        if (es_ram(bss) && (canales & (1u << (CANAL_AP - 1)))) {
             pon_bss_ap(bss, CANAL_AP);
             pon16(b + 8, PARENT_FOUND);
             pon16(b + 0xE, 1);
@@ -1306,7 +1312,7 @@ int wifi_orden(uint32_t dir) {
     }
     case 0x0C: {  // START_CONNECT: +4 WMBssDesc del grupo elegido, +8 24 bytes del invitado
         uint32_t bss = p[0];
-        if ((bss & 0xFF000000) == 0x02000000 && !memcmp(g_main + ((bss + 4) & 0x3FFFFF), mac_ap, 6)) {
+        if (es_ram(bss) && !memcmp(dsram((bss + 4)), mac_ap, 6)) {
             // el punto de acceso del WFC: entra siempre (estado 7, conectado; aid en +A y su MAC en +C)
             con_ap = 1;
             pon_estado(CHILD);
@@ -1315,7 +1321,7 @@ int wifi_orden(uint32_t dir) {
             pon16(c, 0x0C);
             pon16(c + 8, 7);
             pon16(c + 0xA, 1);
-            memcpy(g_main + ((c + 0xC) & 0x3FFFFF), mac_ap, 6);
+            memcpy(dsram((c + 0xC)), mac_ap, 6);
             pon16(c + 0x10, 1);
             responde(c);
             if (traza) fprintf(stderr, "[wifi] WFC: conectado al punto de acceso\n");
@@ -1323,13 +1329,13 @@ int wifi_orden(uint32_t dir) {
         }
         Grupo *G = NULL;
         for (int i = 0; i < 4; i++)
-            if (grupos[i].visto && !memcmp(grupos[i].mac, g_main + ((bss + 4) & 0x3FFFFF), 6)) G = &grupos[i];
+            if (grupos[i].visto && !memcmp(grupos[i].mac, dsram((bss + 4)), 6)) G = &grupos[i];
         if (!G) { responde_simple(api, 1); break; }
         conecta.esperando = 1;
         conecta.desde = ms_ahora;
         memcpy(&max_hijo, G->param + 0x36, 2);
         conecta.dir = G->dir;
-        memcpy(conecta.ssid, g_main + ((dir + 8) & 0x3FFFFF), 24);
+        memcpy(conecta.ssid, dsram((dir + 8)), 24);
         pon_estado(CONNECT);
         uint8_t r[64];
         int n = cabecera(r, UNIRSE);
@@ -1416,7 +1422,7 @@ int wifi_orden(uint32_t dir) {
         memcpy(r + n, &puerto, 2); memcpy(r + n + 2, &yo, 2); memcpy(r + n + 4, &largo, 2);
         n += 6;
         if (largo > 512) largo = 512;
-        if ((datos & 0xFF000000) == 0x02000000) memcpy(r + n, g_main + (datos & 0x3FFFFF), largo);
+        if (es_ram(datos)) memcpy(r + n, dsram(datos), largo);
         n += largo;
         uint16_t enviado = 0;
         int st = lee16(estado);

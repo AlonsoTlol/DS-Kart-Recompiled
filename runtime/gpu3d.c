@@ -1353,6 +1353,7 @@ static void arranca_hilos(void) {
 // la presentación del circuito la vista de arriba salía abajo y al revés). Se fija cuál (indice_fijo) en vez
 // de esperar a que se pinte la nueva: esa espera frenaba al ARM7 y la música en la presentación.
 static volatile int fijo, indice_fijo;
+volatile uint32_t g_espera3d_ms;  // online8: lo que ha esperado el juego al 3D (traza de ritmo)
 
 void gx_vblank(const uint8_t *io9) {
     int captura = (io9[0x67] & 0x80) != 0;
@@ -1364,7 +1365,10 @@ void gx_vblank(const uint8_t *io9) {
     // el juego alterna cada fotograma la vista de arriba y la de abajo. Ahí la escena se pinta al momento:
     // si saliera un fotograma tarde (lo normal, para no frenar el juego) se mezclarían las dos vistas.
     int al_momento = captura;
-    if (WaitForSingleObject(ev_libre, al_momento ? INFINITE : 0) != WAIT_OBJECT_0) {
+    uint64_t esp0 = GetTickCount64();
+    DWORD r_libre = WaitForSingleObject(ev_libre, al_momento ? INFINITE : 0);
+    g_espera3d_ms += (uint32_t)(GetTickCount64() - esp0);
+    if (r_libre != WAIT_OBJECT_0) {
         // aún se está pintando la escena anterior: esta se salta y el juego no espera
         npolis[lista] = nvisibles[lista] = 0;
         cont_saltadas++;

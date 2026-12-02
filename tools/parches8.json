@@ -1,0 +1,1357 @@
+{
+"huella": "4e2812e62341478ca8a98c250eaa7a3e3cfad655c3ebed8942ff100e1e4f3fd6",
+"parches": {
+"0202971C": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[0] = c8_b488(R[0], R[5]); }"
+],
+"02029726": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[0] = c8_b488(R[0], R[5]); }"
+],
+"02029732": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[0] = c8_b488(R[0], R[5]); }"
+],
+"02029742": [
+"1",
+"sub_f(c, R[5], 8u);"
+],
+"02029784": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[3] = c8_b488(R[3], R[2] / 12u); }"
+],
+"02029790": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[3] = c8_b488(R[3], R[2] / 12u); }"
+],
+"0202979C": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[1] = c8_b488(R[1], R[2] / 12u); }"
+],
+"020297A6": [
+"1",
+"sub_f(c, R[5], 8u);"
+],
+"02029802": [
+"1",
+"sub_f(c, R[5], 8u);"
+],
+"0202987A": [
+"1",
+"sub_f(c, R[4], 8u);"
+],
+"0202AB2E": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); c8_votos_ini(); R[13] -= 0x4Cu; }"
+],
+"0202ABB8": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); wr32(R[1], R[0] < 4u ? R[0] : 4u); }"
+],
+"0202B246": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); c8_votos(c); R[13] += 0x34u; }"
+],
+"0202B2BE": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); c8_votos_final(); R[13] -= 0x24u; }"
+],
+"0203356C": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); sub_f(c, R[0] | (rd32(R[2] - 8u) > 4u ? 1u : 0u), 0u); }"
+],
+"02036B74": [
+"({ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); c8_pide(R[0], R[1]); })",
+""
+],
+"02036BD8": [
+"({ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); c8_sin_memoria(R[8], rd32(R[13] + 20), R[5]); })",
+""
+],
+"02036BEC": [
+"({ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); c8_pide(R[0], R[1]); })",
+""
+],
+"02036C34": [
+"({ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); c8_sin_memoria(R[12], rd32(R[13] + 4), 0); })",
+""
+],
+"0203C900": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[1] = (uint32_t)(int32_t)(int8_t)rd8(c8_lista(R[1], R[0])); }"
+],
+"0203C90C": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[0] = c8_mla(R[1], 0x88u, R[2]); }"
+],
+"0203D2B0": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[1] = (uint32_t)(int32_t)(int8_t)rd8(c8_lista(R[1], R[0])); }"
+],
+"0203D2C0": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[0] = c8_mla(R[1], 0x88u, R[3]); }"
+],
+"02044984": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[12] = c8_karts_online(); }"
+],
+"0204550C": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[0] = (uint32_t)(int32_t)(int8_t)rd8(c8_lista(R[1], R[0])); }"
+],
+"0205A2B8": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[12] = c8_mul(R[0], 0x88u); }"
+],
+"0205A320": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[1] = c8_mla(R[0], 0x88u, R[3]); }"
+],
+"0205A38C": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[4] = c8_mla(R[5], 0x88u, R[1]); }"
+],
+"0205A498": [
+"1",
+"sub_f(c, R[5], 8u);"
+],
+"0205A4E8": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[0] = c8_copia16(R[0], R[1]); return; }"
+],
+"0205A550": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[14] = c8_mul(R[0], 0x88u); }"
+],
+"0205A5C8": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[3] = c8_mla(R[0], 0x88u, R[2]); }"
+],
+"0205A64C": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[4] = c8_mul(R[0], 0x88u); }"
+],
+"0205A6D0": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[14] = c8_mul(R[5], 0x88u); }"
+],
+"0205A704": [
+"1",
+"sub_f(c, R[5], 8u);"
+],
+"0205A764": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[3] = c8_mul(R[0], 0x88u); }"
+],
+"0205A7CC": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[0] = c8_pkt16(R[3], R[0]); }"
+],
+"0205A804": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[0] = c8_pkt16(R[2], R[0]) - R[2]; }"
+],
+"0205A970": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[0] = c8_mla(R[10], 0x88u, R[2]); }"
+],
+"0205A9A4": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[8] = c8_mla(R[10], 0xCu, R[0]); }"
+],
+"0205A9B8": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[7] = c8_mla(R[10], 0x1u, R[0]); }"
+],
+"0205AA40": [
+"1",
+"sub_f(c, R[10], 8u);"
+],
+"0205AAA8": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[2] = c8_mul(R[10], 0x88u); }"
+],
+"0205AAF4": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[6] = c8_mla(R[10], 0xCu, R[2]); }"
+],
+"0205AB60": [
+"1",
+"sub_f(c, R[10], 8u);"
+],
+"0205ADCC": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[2] = c8_mla(R[9], 0xCu, R[0]); }"
+],
+"0205ADD4": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); wr32(c8_mla(R[9], 12u, R[0]), R[6]); }"
+],
+"0205AE00": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[0] = c8_mla(R[9], 0x1u, R[0]); }"
+],
+"0205AE0C": [
+"1",
+"sub_f(c, R[9], 8u);"
+],
+"0205AEA0": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[2] = (uint32_t)(int32_t)(int8_t)rd8(c8_lista(R[5], R[2])); }"
+],
+"0205AEAC": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[12] = c8_mul(R[2], 0x88u); }"
+],
+"0205AEF4": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[2] = (uint32_t)(int32_t)(int8_t)rd8(c8_lista(R[5], R[8])); }"
+],
+"0205AEF8": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[6] = c8_mla(R[2], 0x88u, R[4]); }"
+],
+"0205B100": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[4] = 1800u; }"
+],
+"0205B140": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[0] = c8_mla(R[8], 0x38u, R[2]); }"
+],
+"0205B150": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[0] = c8_mla(R[8], 0x2u, R[2]); }"
+],
+"0205B16C": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[2] = c8_mla(R[8], 0x2u, R[0]); }"
+],
+"0205B190": [
+"1",
+"sub_f(c, R[8], 8u);"
+],
+"0205B1D8": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); if (c->z) R[0] = c8_mla(R[6], 0x1u, R[1]); }"
+],
+"0205B1F4": [
+"1",
+"sub_f(c, R[6], 8u);"
+],
+"0205B274": [
+"1",
+"sub_f(c, R[10], 8u);"
+],
+"0205B32C": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); c8_puntos(c); return; }"
+],
+"0205B504": [
+"({ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); c8_rx(R[0], R[2]); })",
+""
+],
+"0205B538": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[7] = g_c8_rx; }"
+],
+"0205B550": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[5] = c8_mla(R[7], 0x2u, R[12]); }"
+],
+"0205B56C": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[12] &= 0xFFu; }"
+],
+"0205B574": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[12] &= 0xFFu; }"
+],
+"0205B578": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[5] = c8_mla(g_c8_rx, 1u, R[6]); }"
+],
+"0205B590": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[5] = c8_mla(g_c8_rx, 1u, R[12]); }"
+],
+"0205B5D4": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[6] = g_c8_rx; }"
+],
+"0205B60C": [
+"1",
+"sub_f(c, R[1], 8u);"
+],
+"0205B620": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[4] = c8_mul(R[6], 0x38u); }"
+],
+"0205B684": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[0] = g_c8_rx; }"
+],
+"0205B6EC": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[1] = g_c8_rx; }"
+],
+"0205B78C": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[12] = g_c8_rx; }"
+],
+"0205B794": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[3] = c8_mul(R[12], 0x88u); }"
+],
+"0205B810": [
+"({ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); c8_rx_ext(R[0], R[2]); })",
+""
+],
+"0205B834": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[4] = c8_mul(R[7], 0x38u); }"
+],
+"0205B960": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[1] = c8_mla(R[0], 0x88u, R[2]); }"
+],
+"0205B97C": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[3] = c8_mul(R[0], 0x88u); }"
+],
+"0205BA30": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[1] &= 0x7F800000u; }"
+],
+"0205BAC8": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[0] = c8_mla(R[6], 0x1u, R[0]); }"
+],
+"0205BAEC": [
+"1",
+"sub_f(c, R[6], 8u);"
+],
+"0205BB20": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[0] = c8_mla(R[8], 0x1u, R[4]); }"
+],
+"0205BB3C": [
+"1",
+"sub_f(c, R[8], 8u);"
+],
+"0205BC90": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[1] &= 0x7F800000u; }"
+],
+"0205BE0C": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); c8_posiciones(c); return; }"
+],
+"0205C27C": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); if (c->n) R[0] = R[8] + 8; }"
+],
+"0205C2DC": [
+"1",
+"sub_f(c, R[9], 8u);"
+],
+"0205C2F4": [
+"1",
+"sub_f(c, R[9], 8u);"
+],
+"0205C308": [
+"1",
+"sub_f(c, R[9], 8u);"
+],
+"0205C410": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[3] = 0; }"
+],
+"0205C414": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[2] &= 0xFFu; }"
+],
+"0205C434": [
+"({ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); c8_tx_ext(c); })",
+""
+],
+"0205C50C": [
+"({ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); c8_limpia(); })",
+""
+],
+"0205C568": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[0] = c8_mla(R[5], 0x88u, R[1]); }"
+],
+"0205C57C": [
+"1",
+"sub_f(c, R[5], 8u);"
+],
+"0205C624": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[1] = c8_mla(R[4], 0x88u, R[12]); }"
+],
+"0205C6CC": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[4] = c8_mul(R[6], 0x38u); }"
+],
+"0205C74C": [
+"1",
+"sub_f(c, R[6], 8u);"
+],
+"0205C828": [
+"1",
+"sub_f(c, R[6], 8u);"
+],
+"0205C82C": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); if (c->c) R[0] = R[6] - 8; }"
+],
+"0205C86C": [
+"1",
+"sub_f(c, R[8], 8u);"
+],
+"0205C8FC": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[1] = c8_mla(R[10], 0x38u, R[7]); }"
+],
+"0205C910": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); if (c->z) R[0] = c8_mla(R[10], 0x88u, R[7]); }"
+],
+"0205C958": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[1] = c8_mla(R[10], 0x88u, R[7]); }"
+],
+"0205C968": [
+"1",
+"sub_f(c, R[10], 8u);"
+],
+"0205C9B4": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[0] = c8_mla(R[5], 0x38u, R[0]); }"
+],
+"0205C9D8": [
+"1",
+"sub_f(c, R[5], 8u);"
+],
+"0205CA28": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[4] = c8_mul(R[6], 0x38u); }"
+],
+"0205CAAC": [
+"1",
+"sub_f(c, R[6], 8u);"
+],
+"0205CAD0": [
+"1",
+"sub_f(c, R[0], 8u);"
+],
+"0205CB00": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[4] = c8_mul(R[5], 0x38u); }"
+],
+"0205CBF8": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[14] = c8_mul(R[4], 0x38u); }"
+],
+"0205CC4C": [
+"1",
+"sub_f(c, R[4], 8u);"
+],
+"0205CD58": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[1] = 0x80; }"
+],
+"0205CE08": [
+"({ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); c8_inicia(); })",
+""
+],
+"0205CF30": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[6] = c8_mul(R[7], 0x88u); }"
+],
+"0205CF94": [
+"1",
+"sub_f(c, R[7], 8u);"
+],
+"0205D010": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); wr8(c8_lista(R[12], R[1]), R[5]); }"
+],
+"0205D02C": [
+"1",
+"sub_f(c, R[5], 8u);"
+],
+"0205D038": [
+"1",
+"sub_f(c, R[1], 8u);"
+],
+"0205D05C": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); wr8(c8_lista(R[3], R[1]), R[12]); }"
+],
+"0205D064": [
+"1",
+"sub_f(c, R[1], 8u);"
+],
+"0205D08C": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); wr8(c8_lista(R[1], R[3]), R[2]); }"
+],
+"0205D0A0": [
+"1",
+"sub_f(c, R[3], 8u);"
+],
+"0205D0C4": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[1] = 0x20; }"
+],
+"02066ADC": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[0] = rd8(c8_lista(R[2], R[0])); }"
+],
+"02066B20": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[0] = rd8(c8_lista(R[3], R[0])); }"
+],
+"020F8570": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[0] = rd8(c8_lista(R[0], R[4])); }"
+],
+"020F8588": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[0] = rd8(c8_lista(R[0], R[4])); }"
+],
+"02100898": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[0] = rd8(c8_lista(R[12], R[0])); }"
+],
+"02100F1C": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[0] = rd8(c8_lista(R[1], R[0])); }"
+],
+"02101120": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[0] = rd8(c8_lista(R[2], R[0])); }"
+],
+"0211F7E4": [
+"1",
+"if (1) R[1] = R[4] * R[6] + sombra_base(R[4], R[6], R[0]);"
+],
+"0211FB64": [
+"sombra_borra(R[0], R[1], R[2])",
+""
+],
+"0211FB80": [
+"sombra_borra(R[0], R[1], R[2])",
+""
+],
+"0211FB9C": [
+"sombra_borra(R[0], R[1], R[2])",
+""
+],
+"021201F0": [
+"1",
+"if (1) R[1] = R[0] * R[1] + sombra_base(R[0], R[1], R[2]);"
+],
+"0212020C": [
+"1",
+"if (1) R[2] = R[0] * R[2] + sombra_base(R[0], R[2], R[3]);"
+],
+"0212022C": [
+"1",
+"if (1) R[1] = R[0] * R[1] + sombra_base(R[0], R[1], R[2]);"
+],
+"0212024C": [
+"1",
+"if (1) R[1] = R[0] * R[1] + sombra_base(R[0], R[1], R[2]);"
+],
+"02120268": [
+"1",
+"if (1) R[1] = R[0] * R[1] + sombra_base(R[0], R[1], R[2]);"
+],
+"02120284": [
+"1",
+"if (1) R[1] = R[0] * R[1] + sombra_base(R[0], R[1], R[2]);"
+],
+"021202A4": [
+"1",
+"if (1) R[0] = R[1] * R[0] + sombra_base(R[1], R[0], R[2]);"
+],
+"021202C0": [
+"1",
+"if (1) R[0] = R[1] * R[0] + sombra_base(R[1], R[0], R[2]);"
+],
+"021202D8": [
+"1",
+"if (1) R[1] = R[0] * R[1] + sombra_base(R[0], R[1], R[2]);"
+],
+"02120300": [
+"1",
+"if (1) R[0] = R[1] * R[0] + sombra_base(R[1], R[0], R[2]);"
+],
+"02120330": [
+"1",
+"if (!c->z) R[0] = R[1] * R[0] + sombra_base(R[1], R[0], R[2]);"
+],
+"02120448": [
+"1",
+"if (1) R[0] = R[3] * R[2] + sombra_base(R[3], R[2], R[0]);"
+],
+"02120730": [
+"sombra_borra(R[0], R[1], R[2])",
+""
+],
+"02120748": [
+"sombra_borra(R[0], R[1], R[2])",
+""
+],
+"02120764": [
+"sombra_borra(R[0], R[1], R[2])",
+""
+],
+"02120780": [
+"sombra_borra(R[0], R[1], R[2])",
+""
+],
+"0212079C": [
+"sombra_borra(R[0], R[1], R[2])",
+""
+],
+"021207B4": [
+"sombra_borra(R[0], R[1], R[2])",
+""
+],
+"021207D0": [
+"sombra_borra(R[0], R[1], R[2])",
+""
+],
+"021207EC": [
+"sombra_borra(R[0], R[1], R[2])",
+""
+],
+"02120868": [
+"sombra_borra(R[0], R[1], R[2])",
+""
+],
+"021209F8": [
+"sombra_borra(R[0], R[1], R[2])",
+""
+],
+"02120A10": [
+"1",
+"if (1) R[0] = R[1] * R[0] + sombra_base(R[1], R[0], R[2]);"
+],
+"02120D70": [
+"sombra_borra(R[0], R[1], R[2])",
+""
+],
+"02120F6C": [
+"sombra_borra(R[0], R[1], R[2])",
+""
+],
+"021211BC": [
+"sombra_borra(R[0], R[1], R[2])",
+""
+],
+"021211D8": [
+"sombra_borra(R[0], R[1], R[2])",
+""
+],
+"021211F4": [
+"sombra_borra(R[0], R[1], R[2])",
+""
+],
+"02121210": [
+"sombra_borra(R[0], R[1], R[2])",
+""
+],
+"0212128C": [
+"sombra_borra(R[0], R[1], R[2])",
+""
+],
+"021212CC": [
+"1",
+"R[2] = o8_minimo();"
+],
+"021212E0": [
+"1",
+"wr32(R[0] + 0x8E4u, o8_espera(R[3]));"
+],
+"021212FC": [
+"1",
+"R[2] = o8_minimo();"
+],
+"02121314": [
+"1",
+"wr32(R[0] + 0x8E4u, o8_espera(R[1]));"
+],
+"0212149C": [
+"1",
+"if (1) R[2] = R[0] * R[2] + sombra_base(R[0], R[2], R[1]);"
+],
+"021214A0": [
+"sombra_ajusta(&R[4], R[1], 0x44u)",
+""
+],
+"021214CC": [
+"1",
+"if (1) R[2] = R[0] * R[8] + sombra_base(R[0], R[8], R[1]);"
+],
+"02121508": [
+"1",
+"sub_f(c, R[6], R[0] < 4u ? R[0] : 4u);"
+],
+"02121520": [
+"1",
+"if (1) R[2] = R[7] * R[1] + sombra_base(R[7], R[1], R[3]);"
+],
+"02121524": [
+"1",
+"if (1) R[1] = R[0] * R[1] + sombra_base(R[0], R[1], R[3]);"
+],
+"02121A34": [
+"1",
+"if (1) { R[8] = (uint32_t)(int32_t)(int8_t)rd8(sombra_dir(R[0] + 0x4Eu, 0x1F4Eu, 1)); }"
+],
+"02121A3C": [
+"1",
+"if (1) R[1] = R[8] * R[5] + sombra_base(R[8], R[5], R[0]);"
+],
+"02121A58": [
+"1",
+"if (1) { R[8] = (uint32_t)(int32_t)(int8_t)rd8(sombra_dir(R[0] + 0x4Eu, 0x1F4Eu, 1)); }"
+],
+"02121A60": [
+"1",
+"if (1) R[0] = R[8] * R[5] + sombra_base(R[8], R[5], R[0]);"
+],
+"02121A7C": [
+"1",
+"if (1) { R[10] = (uint32_t)(int32_t)(int8_t)rd8(sombra_dir(R[0] + 0x4Eu, 0x1F4Eu, 1)); }"
+],
+"02121A88": [
+"sombra_ajusta(&R[9], R[8], 0x44u)",
+""
+],
+"02121A98": [
+"sombra_ajusta(&R[2], R[0], 0x18u)",
+""
+],
+"02121AA8": [
+"1",
+"if (1) { R[10] = (uint32_t)(int32_t)(int8_t)rd8(sombra_dir(R[0] + 0x4Eu, 0x1F4Eu, 1)); }"
+],
+"02121AB4": [
+"sombra_ajusta(&R[9], R[8], 0x44u)",
+""
+],
+"02121ABC": [
+"1",
+"if (1) R[0] = R[10] * R[2] + sombra_base(R[10], R[2], R[0]);"
+],
+"02121B7C": [
+"1",
+"if (1) R[5] = R[14] * R[4] + sombra_base(R[14], R[4], R[2]);"
+],
+"02121BD0": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); if (c->z) wr32(0x02905200u + R[3] * 4, R[5]); }"
+],
+"02121C0C": [
+"1",
+"if (1) R[4] = R[2] * R[0] + sombra_base(R[2], R[0], R[4]);"
+],
+"02121C18": [
+"1",
+"if (1) R[4] = R[0] * R[1] + sombra_base(R[0], R[1], R[4]);"
+],
+"02121C44": [
+"1",
+"if (!c->z) R[4] = R[0] * R[2] + sombra_base(R[0], R[2], R[4]);"
+],
+"02121C48": [
+"1",
+"if (!c->z) R[4] = R[2] * R[3] + sombra_base(R[2], R[3], R[4]);"
+],
+"02121C58": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[4] = rd32(0x02905200u + R[0] * 4); }"
+],
+"02121C60": [
+"({ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); o8_elegido(R[4], R[3]); })",
+""
+],
+"02121DC0": [
+"1",
+"if (1) R[1] = R[0] * R[1] + sombra_base(R[0], R[1], R[2]);"
+],
+"02121E0C": [
+"1",
+"if (1) R[1] = R[0] * R[1] + sombra_base(R[0], R[1], R[2]);"
+],
+"02121E30": [
+"1",
+"if (1) R[1] = R[0] * R[1] + sombra_base(R[0], R[1], R[2]);"
+],
+"02121E50": [
+"1",
+"if (1) R[1] = R[0] * R[1] + sombra_base(R[0], R[1], R[2]);"
+],
+"02121E70": [
+"1",
+"if (1) R[1] = R[0] * R[1] + sombra_base(R[0], R[1], R[2]);"
+],
+"02121E9C": [
+"1",
+"if (1) R[1] = R[0] * R[1] + sombra_base(R[0], R[1], R[2]);"
+],
+"02121ECC": [
+"1",
+"if (1) R[1] = R[0] * R[1] + sombra_base(R[0], R[1], R[2]);"
+],
+"02121F00": [
+"1",
+"if (1) R[1] = R[0] * R[1] + sombra_base(R[0], R[1], R[2]);"
+],
+"02121F34": [
+"1",
+"if (1) R[1] = R[0] * R[1] + sombra_base(R[0], R[1], R[2]);"
+],
+"02121F50": [
+"traza_o8(3, R[0], R[1], R[2])",
+""
+],
+"02121F98": [
+"1",
+"if (1) { wr32(sombra_dir(R[0] + 0x984u, 0x1984u, 4), R[1]); }"
+],
+"02122080": [
+"1",
+"if (1) R[1] = R[6] * R[2] + sombra_base(R[6], R[2], R[1]);"
+],
+"021220FC": [
+"sombra_ajusta(&R[4], R[3], 0x44u)",
+""
+],
+"02122100": [
+"sombra_ajusta(&R[4], R[1], 0x44u)",
+""
+],
+"02122158": [
+"sombra_ajusta(&R[4], R[3], 0x44u)",
+""
+],
+"0212215C": [
+"sombra_ajusta(&R[4], R[1], 0x44u)",
+""
+],
+"021221A8": [
+"sombra_ajusta(&R[4], R[3], 0x44u)",
+""
+],
+"021221AC": [
+"sombra_ajusta(&R[4], R[1], 0x44u)",
+""
+],
+"02122204": [
+"sombra_ajusta(&R[4], R[3], 0x44u)",
+""
+],
+"02122208": [
+"sombra_ajusta(&R[4], R[1], 0x44u)",
+""
+],
+"02122248": [
+"sombra_ajusta(&R[4], R[3], 0x44u)",
+""
+],
+"0212224C": [
+"sombra_ajusta(&R[4], R[1], 0x44u)",
+""
+],
+"021222BC": [
+"sombra_ajusta(&R[4], R[3], 0x44u)",
+""
+],
+"021222C0": [
+"sombra_ajusta(&R[4], R[1], 0x44u)",
+""
+],
+"02122310": [
+"sombra_ajusta(&R[4], R[3], 0x44u)",
+""
+],
+"02122314": [
+"sombra_ajusta(&R[4], R[1], 0x44u)",
+""
+],
+"02122360": [
+"sombra_ajusta(&R[4], R[3], 0x44u)",
+""
+],
+"02122364": [
+"sombra_ajusta(&R[4], R[1], 0x44u)",
+""
+],
+"021223BC": [
+"sombra_ajusta(&R[4], R[3], 0x44u)",
+""
+],
+"021223C0": [
+"sombra_ajusta(&R[4], R[1], 0x44u)",
+""
+],
+"02122414": [
+"sombra_ajusta(&R[4], R[3], 0x44u)",
+""
+],
+"02122418": [
+"sombra_ajusta(&R[4], R[1], 0x44u)",
+""
+],
+"02122470": [
+"sombra_ajusta(&R[4], R[3], 0x44u)",
+""
+],
+"02122474": [
+"sombra_ajusta(&R[4], R[1], 0x44u)",
+""
+],
+"021224C0": [
+"sombra_ajusta(&R[4], R[3], 0x44u)",
+""
+],
+"021224C4": [
+"sombra_ajusta(&R[4], R[1], 0x44u)",
+""
+],
+"0212251C": [
+"sombra_ajusta(&R[4], R[3], 0x44u)",
+""
+],
+"02122520": [
+"sombra_ajusta(&R[4], R[1], 0x44u)",
+""
+],
+"0212256C": [
+"sombra_ajusta(&R[4], R[3], 0x44u)",
+""
+],
+"02122570": [
+"sombra_ajusta(&R[4], R[1], 0x44u)",
+""
+],
+"021226C4": [
+"1",
+"if (c->z) { wr8(sombra_dir(R[0] + 0xF4Eu, 0x1F4Eu, 1), R[5]); }"
+],
+"021226D4": [
+"1",
+"if (1) { R[0] = rd8(sombra_dir(R[1] + 0xF4Eu, 0x1F4Eu, 1)); }"
+],
+"021226E0": [
+"1",
+"if (1) { wr8(sombra_dir(R[1] + 0xF4Eu, 0x1F4Eu, 1), R[7]); }"
+],
+"021226F4": [
+"1",
+"if (1) { R[1] = rd8(sombra_dir(R[1] + 0xF4Eu, 0x1F4Eu, 1)); }"
+],
+"02122708": [
+"1",
+"if (1) { wr8(sombra_dir(R[0] + 0xF4Eu, 0x1F4Eu, 1), R[5]); }"
+],
+"02122714": [
+"1",
+"sub_f(c, R[8], 8u);"
+],
+"02122744": [
+"1",
+"if (1) { R[1] = (uint32_t)(int32_t)(int8_t)rd8(sombra_dir(R[1] + 0x4Eu, 0x1F4Eu, 1)); }"
+],
+"02122760": [
+"1",
+"sub_f(c, R[3], 8u);"
+],
+"02122788": [
+"1",
+"if (1) { R[0] = (uint32_t)(int32_t)(int8_t)rd8(sombra_dir(R[0] + 0x4Eu, 0x1F4Eu, 1)); }"
+],
+"021227A8": [
+"1",
+"if (1) { R[1] = (uint32_t)(int32_t)(int8_t)rd8(sombra_dir(R[1] + 0x4Eu, 0x1F4Eu, 1)); }"
+],
+"021227C0": [
+"1",
+"sub_f(c, R[12], 8u);"
+],
+"02122854": [
+"1",
+"if (1) R[2] = R[0] * R[2] + sombra_base(R[0], R[2], R[1]);"
+],
+"021228B4": [
+"1",
+"if (1) { R[0] = rd32(sombra_dir(R[0] + 0x984u, 0x1984u, 4)); }"
+],
+"0212292C": [
+"1",
+"if (!c->z) { R[1] = rd32(sombra_dir(R[0] + 0x984u, 0x1984u, 4)); }"
+],
+"02122934": [
+"1",
+"if (!c->z) { wr32(sombra_dir(R[0] + 0x984u, 0x1984u, 4), R[1]); }"
+],
+"02122B68": [
+"1",
+"if (!c->z) R[3] = R[14] * R[2] + sombra_base(R[14], R[2], R[0]);"
+],
+"02122C40": [
+"sombra_ajusta(&R[6], R[0], 0x44u)",
+""
+],
+"02122C44": [
+"sombra_ajusta(&R[6], R[0], 0x44u)",
+""
+],
+"02122C7C": [
+"1",
+"if (1) R[1] = R[0] * R[2] + sombra_base(R[0], R[2], R[1]);"
+],
+"02122C84": [
+"({ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); o8_enviado(R[0], R[1]); })",
+""
+],
+"02122CF4": [
+"1",
+"R[1] = sombra_base(R[6], 0x80u, R[1]) + (R[6] << 7);"
+],
+"02122DCC": [
+"sombra_ajusta(&R[6], R[0], 0x44u)",
+""
+],
+"02122DD0": [
+"sombra_ajusta(&R[6], R[0], 0x44u)",
+""
+],
+"02122E08": [
+"1",
+"if (1) R[1] = R[0] * R[2] + sombra_base(R[0], R[2], R[1]);"
+],
+"02122E10": [
+"({ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); o8_enviado(R[0], R[1]); })",
+""
+],
+"02122E18": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); sub_f(c, o8_listo(R[0]), 0u); }"
+],
+"02122E7C": [
+"1",
+"if (1) R[1] = R[0] * R[7] + sombra_base(R[0], R[7], R[2]);"
+],
+"02122E80": [
+"sombra_ajusta(&R[5], R[2], 0x44u)",
+""
+],
+"02122EA4": [
+"1",
+"if (1) R[2] = R[0] * R[7] + sombra_base(R[0], R[7], R[3]);"
+],
+"02122EAC": [
+"sombra_ajusta(&R[5], R[3], 0x44u)",
+""
+],
+"02122ED0": [
+"1",
+"sub_f(c, R[6], R[0] < 4u ? R[0] : 4u);"
+],
+"02122EF4": [
+"1",
+"if (1) R[0] = R[5] * R[1] + sombra_base(R[5], R[1], R[3]);"
+],
+"02122F90": [
+"sombra_ajusta(&R[12], R[0], 0x44u)",
+""
+],
+"02122F94": [
+"sombra_ajusta(&R[12], R[0], 0x44u)",
+""
+],
+"02122FCC": [
+"1",
+"if (1) R[1] = R[0] * R[2] + sombra_base(R[0], R[2], R[1]);"
+],
+"02122FD4": [
+"({ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); o8_enviado(R[0], R[1]); })",
+""
+],
+"02122FDC": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); sub_f(c, o8_listo(R[0]), 0u); }"
+],
+"02123000": [
+"1",
+"if (1) R[1] = R[0] * R[1] + sombra_base(R[0], R[1], R[3]);"
+],
+"02123030": [
+"1",
+"if (1) R[1] = R[0] * R[1] + sombra_base(R[0], R[1], R[4]);"
+],
+"021230F0": [
+"sombra_ajusta(&R[12], R[0], 0x44u)",
+""
+],
+"021230F4": [
+"sombra_ajusta(&R[12], R[0], 0x44u)",
+""
+],
+"0212312C": [
+"1",
+"if (1) R[1] = R[0] * R[2] + sombra_base(R[0], R[2], R[1]);"
+],
+"02123134": [
+"({ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); o8_enviado(R[0], R[1]); })",
+""
+],
+"0212313C": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); sub_f(c, o8_listo(R[0]), 0u); }"
+],
+"021231D8": [
+"1",
+"if (1) { R[0] = rd8(sombra_dir(R[0] + 0xF4Eu, 0x1F4Eu, 1)); }"
+],
+"0212322C": [
+"1",
+"if (1) R[1] = R[0] * R[1] + sombra_base(R[0], R[1], R[2]);"
+],
+"021232B0": [
+"sombra_ajusta(&R[12], R[0], 0x44u)",
+""
+],
+"021232B4": [
+"sombra_ajusta(&R[12], R[0], 0x44u)",
+""
+],
+"021232EC": [
+"1",
+"if (1) R[1] = R[0] * R[2] + sombra_base(R[0], R[2], R[1]);"
+],
+"021232F4": [
+"({ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); o8_enviado(R[0], R[1]); })",
+""
+],
+"021232FC": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); sub_f(c, o8_listo(R[0]), 0u); }"
+],
+"0212331C": [
+"1",
+"if (1) R[1] = R[0] * R[1] + sombra_base(R[0], R[1], R[3]);"
+],
+"021233EC": [
+"sombra_ajusta(&R[3], R[12], 0x244u)",
+""
+],
+"021233F0": [
+"sombra_ajusta(&R[3], R[12], 0x244u)",
+""
+],
+"0212342C": [
+"1",
+"if (1) R[1] = R[3] * R[2] + sombra_base(R[3], R[2], R[1]);"
+],
+"02123430": [
+"({ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); o8_enviado(R[0], R[1]); })",
+""
+],
+"0212348C": [
+"({ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); o8_enviado(R[0], R[1]); })",
+""
+],
+"02123494": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); sub_f(c, o8_listo(R[0]), 0u); }"
+],
+"021234C8": [
+"1",
+"if (1) R[2] = R[1] * R[0] + sombra_base(R[1], R[0], R[4]);"
+],
+"021235E4": [
+"sombra_ajusta(&R[3], R[12], 0x244u)",
+""
+],
+"021235E8": [
+"sombra_ajusta(&R[3], R[12], 0x244u)",
+""
+],
+"02123624": [
+"1",
+"if (1) R[1] = R[3] * R[2] + sombra_base(R[3], R[2], R[1]);"
+],
+"02123628": [
+"({ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); o8_enviado(R[0], R[1]); })",
+""
+],
+"02123690": [
+"({ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); o8_enviado(R[0], R[1]); })",
+""
+],
+"02123698": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); sub_f(c, o8_listo(R[0]), 0u); }"
+],
+"0212383C": [
+"sombra_ajusta(&R[12], R[0], 0x44u)",
+""
+],
+"02123840": [
+"sombra_ajusta(&R[12], R[0], 0x44u)",
+""
+],
+"02123878": [
+"1",
+"if (1) R[1] = R[0] * R[2] + sombra_base(R[0], R[2], R[1]);"
+],
+"02123880": [
+"({ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); o8_enviado(R[0], R[1]); })",
+""
+],
+"02123888": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); sub_f(c, o8_listo(R[0]), 0u); }"
+],
+"0212392C": [
+"sombra_ajusta(&R[12], R[0], 0x44u)",
+""
+],
+"02123930": [
+"sombra_ajusta(&R[12], R[0], 0x44u)",
+""
+],
+"02123968": [
+"1",
+"if (1) R[1] = R[0] * R[2] + sombra_base(R[0], R[2], R[1]);"
+],
+"02123970": [
+"({ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); o8_enviado(R[0], R[1]); })",
+""
+],
+"02123978": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); sub_f(c, o8_listo(R[0]), 0u); }"
+],
+"02123990": [
+"1",
+"if (1) R[1] = R[0] * R[1] + sombra_base(R[0], R[1], R[3]);"
+],
+"02123A8C": [
+"sombra_borra(R[0], R[1], R[2])",
+""
+],
+"02123AA8": [
+"sombra_borra(R[0], R[1], R[2])",
+""
+],
+"02123AC0": [
+"sombra_borra(R[0], R[1], R[2])",
+""
+],
+"02123B0C": [
+"1",
+"if (1) R[1] = R[10] * R[0] + sombra_base(R[10], R[0], R[1]);"
+],
+"02123B24": [
+"1",
+"if (1) R[0] = R[10] * R[1] + sombra_base(R[10], R[1], R[0]);"
+],
+"02123B74": [
+"1",
+"if (1) R[0] = R[10] * R[1] + sombra_base(R[10], R[1], R[0]);"
+],
+"02123BB0": [
+"sombra_ajusta(&R[0], R[1], 0x44u)",
+""
+],
+"02123BC4": [
+"sombra_ajusta(&R[0], R[1], 0x44u)",
+""
+],
+"02123BD4": [
+"sombra_ajusta(&R[0], R[1], 0x44u)",
+""
+],
+"02123BE4": [
+"sombra_ajusta(&R[0], R[1], 0x44u)",
+""
+],
+"02123BF4": [
+"sombra_ajusta(&R[0], R[1], 0x44u)",
+""
+],
+"02123C04": [
+"sombra_ajusta(&R[0], R[1], 0x44u)",
+""
+],
+"02123C6C": [
+"1",
+"if (1) R[1] = R[4] * R[1] + sombra_base(R[4], R[1], R[2]);"
+],
+"02123CA0": [
+"1",
+"if (1) { R[0] = rd8(sombra_dir(R[0] + 0xF4Eu, 0x1F4Eu, 1)); }"
+],
+"02123D44": [
+"1",
+"if (1) { R[0] = rd8(sombra_dir(R[0] + 0xF4Eu, 0x1F4Eu, 1)); }"
+],
+"02123DBC": [
+"1",
+"if (1) R[1] = R[8] * R[6] + sombra_base(R[8], R[6], R[0]);"
+],
+"02123DE0": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[0] = sombra_base(R[8], 0x44u, R[0]) + R[2]; }"
+],
+"02123DF4": [
+"1",
+"{ extern uint32_t c8_mla(uint32_t, uint32_t, uint32_t), c8_mul(uint32_t, uint32_t), c8_lista(uint32_t, uint32_t), c8_pkt16(uint32_t, uint32_t), c8_copia16(uint32_t, uint32_t), g_c8_rx; extern int c8_rx(uint32_t, uint32_t), c8_rx_ext(uint32_t, uint32_t), c8_tx_ext(Cpu *), c8_limpia(void), c8_inicia(void); extern void c8_puntos(Cpu *), c8_posiciones(Cpu *); extern uint32_t c8_karts_online(void), c8_b488(uint32_t, uint32_t); extern int c8_sin_memoria(uint32_t, uint32_t, uint32_t), c8_pide(uint32_t, uint32_t), o8_enviado(uint32_t, uint32_t); extern uint32_t o8_listo(uint32_t); extern int o8_elegido(uint32_t, uint32_t); extern uint32_t sombra_base(uint32_t, uint32_t, uint32_t); extern void c8_votos(Cpu *), c8_votos_ini(void), c8_votos_final(void); R[0] = sombra_base(R[8], 0x44u, R[0]) + R[2]; }"
+],
+"02123ED4": [
+"1",
+"if (1) { R[0] = rd8(sombra_dir(R[0] + 0xF4Eu, 0x1F4Eu, 1)); }"
+],
+"02123F5C": [
+"1",
+"if (1) R[1] = R[9] * R[8] + sombra_base(R[9], R[8], R[0]);"
+],
+"02123FC4": [
+"sombra_ajusta(&R[0], R[1], 0x44u)",
+""
+],
+"02123FD8": [
+"sombra_ajusta(&R[0], R[1], 0x44u)",
+""
+],
+"02123FE8": [
+"sombra_ajusta(&R[0], R[1], 0x44u)",
+""
+],
+"02123FF8": [
+"sombra_ajusta(&R[0], R[1], 0x44u)",
+""
+],
+"02124008": [
+"sombra_ajusta(&R[0], R[1], 0x44u)",
+""
+],
+"02124018": [
+"sombra_ajusta(&R[0], R[1], 0x44u)",
+""
+]
+}
+}

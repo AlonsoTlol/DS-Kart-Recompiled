@@ -72,6 +72,14 @@ _Noreturn void cpu_missing(Cpu *c, uint32_t addr) {
         for (unsigned i = n_ultimos > 32 ? n_ultimos - 32 : 0; i < n_ultimos; i++)
             fprintf(stderr, "    %08X -> %08X  lr %08X  sp %08X\n", ultimos[i & 31].desde, ultimos[i & 31].a,
                     ultimos[i & 31].lr, ultimos[i & 31].sp);
+        // lo que en la pila parece una dirección de vuelta (código del ARM9): la cadena de llamadas aproximada
+        fprintf(stderr, "  en la pila (sp %08X), direcciones de código:", c->r[13]);
+        int n = 0;
+        for (uint32_t k = 0; k < 256 && n < 24; k++) {
+            uint32_t v = rd32_9(c->r[13] + k * 4);
+            if (v - 0x01FF8000u < 0x00400000u && (v & 1 || (v & 3) == 0)) { fprintf(stderr, " +%X:%08X", k * 4, v); n++; }
+        }
+        fprintf(stderr, "\n");
     }
     fprintf(stderr, "  en memoria:");
     for (int i = 0; i < 8; i++) fprintf(stderr, " %04X", c->id ? rd16_7((addr & ~1u) + i * 2) : rd16_9((addr & ~1u) + i * 2));

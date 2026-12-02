@@ -13,6 +13,7 @@ extern volatile uint32_t g_actividad;
 
 // ---- trucos --------------------------------------------------------------
 uint32_t g_trucos;
+uint32_t g_dwc_extra, g_monton_gs;
 
 // ¿Está desbloqueado el elemento r0? (personajes, karts, circuitos...): sí
 int truco_desbloqueado(Cpu *c) {
@@ -120,6 +121,70 @@ static void volcado(Cpu *c) {
             fprintf(stderr, "    [%08X] = %08X\n", a, rd32_9(a));
             while (*ver == ' ') ver++;
         }
+    }
+}
+
+// ---- MKDS_MUESTREO=archivo (pruebas): qué funciones del ARM9 están en marcha, cada segundo ----
+// Cada milisegundo mira la función traducida que se ejecuta (g_cpu9.func) y la dirección de vuelta (r14); al
+// segundo escribe las que más han salido con el fotograma y el paso de la sala. Para encontrar el código de una
+// pantalla (las del online de 8) cruzándolo con las capturas MKDS_CAPTURA, que van por número de fotograma.
+static DWORD WINAPI muestreo(LPVOID p) {
+    FILE *f = fopen((const char *)p, "w");
+    if (!f) return 0;
+    enum { N = 4096 };
+    static uint32_t dir[N], cuenta[N];
+    uint64_t t0 = GetTickCount64(), ultimo = t0;
+    for (;;) {
+        // 10 000 veces por segundo (esperando con el reloj, sin tocar la memoria del juego: leer sin parar la
+        // función actual frenaba al ARM9, que la escribe en cada llamada). Ocupa un núcleo; solo para pruebas.
+        LARGE_INTEGER fr, t1, t2;
+        QueryPerformanceFrequency(&fr);
+        for (int vuelta = 0; vuelta < 10000; vuelta++) {
+            QueryPerformanceCounter(&t1);
+            do { YieldProcessor(); QueryPerformanceCounter(&t2); } while (t2.QuadPart - t1.QuadPart < fr.QuadPart / 10000);
+            uint32_t v = g_cpu9.func;
+            uint32_t h = (v * 2654435761u) % N;
+            for (int i = 0; i < N; i++, h = (h + 1) % N)
+                if (!cuenta[h] || dir[h] == v) { dir[h] = v; cuenta[h]++; break; }
+        }
+        uint64_t ahora = GetTickCount64();
+        if (ahora - ultimo < 1000) continue;
+        ultimo = ahora;
+        uint32_t o8_paso(void);
+        fprintf(f, "%llu ms (fotograma ~%llu, paso %u):", (unsigned long long)(ahora - t0),
+                (unsigned long long)((ahora - t0) * 60 / 1000), o8_paso());
+        for (int j = 0; j < 80; j++) {
+            int m = -1;
+            for (int i = 0; i < N; i++) if (cuenta[i] && (m < 0 || cuenta[i] > cuenta[m])) m = i;
+            if (m < 0) break;
+            fprintf(f, " %s%08X:%u", dir[m] >> 31 ? "lr" : "", dir[m] & 0x7FFFFFFFu, cuenta[m]);
+            cuenta[m] = 0;
+        }
+        fprintf(f, "\n");
+        fflush(f);
+        memset(cuenta, 0, sizeof cuenta);
+    }
+}
+
+// ---- MKDS_CUENTA=archivo (pruebas, con el código traducido de generado_cuenta/): cuántas veces se ha entrado en
+// cada función del ARM9, cada 2 s (solo las que han cambiado). Para encontrar el código de una pantalla.
+unsigned int g_cuenta[4 * 0x110000];  // (dirección - 0x01FF0000) / 2, + 0x110000 por overlay (arm9, ov0, ov1, ov3)
+static DWORD WINAPI cuenta_hilo(LPVOID p) {
+    FILE *f = fopen((const char *)p, "w");
+    if (!f) return 0;
+    static unsigned int antes[4 * 0x110000];
+    uint64_t t0 = GetTickCount64();
+    for (;;) {
+        Sleep(2000);
+        uint64_t ms = GetTickCount64() - t0;
+        uint32_t o8_paso(void);
+        fprintf(f, "%llu ms (fotograma ~%llu, paso %u):", (unsigned long long)ms, (unsigned long long)(ms * 60 / 1000), o8_paso());
+        for (uint32_t i = 0; i < 4 * 0x110000; i++) {
+            unsigned int v = g_cuenta[i];
+            if (v != antes[i]) { fprintf(f, " %s%08X:%u", (const char *[]){"", "o0:", "o1:", "o3:"}[i / 0x110000], 0x01FF0000u + (i % 0x110000) * 2, v - antes[i]); antes[i] = v; }
+        }
+        fprintf(f, "\n");
+        fflush(f);
     }
 }
 
@@ -429,6 +494,8 @@ static int arranca(void) {
         fprintf(stderr, "[mkds] todo desbloqueado\n");
     }
     CreateThread(NULL, 0, vigilante, NULL, 0, NULL);
+    if (getenv("MKDS_CUENTA")) CreateThread(NULL, 0, cuenta_hilo, (LPVOID)getenv("MKDS_CUENTA"), 0, NULL);
+    if (getenv("MKDS_MUESTREO")) CreateThread(NULL, 0, muestreo, (LPVOID)getenv("MKDS_MUESTREO"), 0, NULL);
     discord_inicia();
 #ifdef _WIN32
     AddVectoredExceptionHandler(1, al_romperse);

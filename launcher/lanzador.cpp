@@ -200,6 +200,11 @@ typedef struct {
     char ultima[256];     // la última línea que ha escrito
     char todo[4096];      // lo último escrito, para enseñar el error
     volatile int activo, fin, salida;
+    // el % (linux/preparar.sh con DSKART_AVANCE=1): "AVANCE n" y, al compilar, "AVANCE+" por cada archivo de los
+    // "Compilando N archivos"; la barra va de lo que hubiera a 95 mientras compila. avance < 0: sin %
+    volatile float avance;
+    float ini;
+    int total, hechos;
 } Trabajo;
 
 static int hilo_trabajo(void *arg) {
@@ -210,6 +215,21 @@ static int hilo_trabajo(void *arg) {
     size_t n = 0;
     while (fgets(l, sizeof l, p)) {
         l[strcspn(l, "\r\n")] = 0;
+        if (!strncmp(l, "AVANCE", 6)) {
+            if (l[6] == '+' && t->total > 0) {
+                if (t->hechos < t->total) t->hechos++;
+                t->avance = t->ini + (0.95f - t->ini) * (float)t->hechos / (float)t->total;
+            } else if (l[6] == ' ') {
+                t->avance = (float)atof(l + 7) / 100.0f;
+            }
+            continue;
+        }
+        int nc;
+        if (sscanf(l, "Compilando %d", &nc) == 1 && nc > 0) {
+            t->total = nc; t->hechos = 0;
+            t->ini = t->avance > 0 ? t->avance : 0.02f;
+            t->avance = t->ini;
+        }
         if (l[0]) snprintf(t->ultima, sizeof t->ultima, "%s", l);
         size_t k = strlen(l);
         if (n + k + 2 > sizeof t->todo) { n = 0; }
@@ -226,6 +246,7 @@ static int hilo_trabajo(void *arg) {
 static void lanza(Trabajo *t, const char *orden) {
     memset(t, 0, sizeof *t);
     snprintf(t->orden, sizeof t->orden, "%s", orden);
+    t->avance = -1;
     t->activo = 1;
     SDL_DetachThread(SDL_CreateThread(hilo_trabajo, "orden", t));
 }
@@ -405,7 +426,7 @@ static void pagina_inicio(void) {
     ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(1.0f, 0.42f, 0.3f, 1));
     if (ImGui::Button(T("JUGAR"), ImVec2(260, 58))) {
         aviso[0] = 0;
-        lanza(&prepara, "sh linux/preparar.sh 2>&1");
+        lanza(&prepara, "DSKART_AVANCE=1 sh linux/preparar.sh 2>&1");
     }
     ImGui::PopStyleColor(2);
     if (!listo || ocupado) ImGui::EndDisabled();
@@ -415,7 +436,7 @@ static void pagina_inicio(void) {
     if (ImGui::Button(T("Crear sala"))) {
         aviso[0] = 0;
         strcpy(sala_pedida, "1");
-        lanza(&prepara, "sh linux/preparar.sh 2>&1");
+        lanza(&prepara, "DSKART_AVANCE=1 sh linux/preparar.sh 2>&1");
     }
     ImGui::SameLine();
     static char codigo[8];
@@ -426,7 +447,7 @@ static void pagina_inicio(void) {
     if (ImGui::Button(T("Unirse"))) {
         aviso[0] = 0;
         snprintf(sala_pedida, sizeof sala_pedida, "%s", codigo);
-        lanza(&prepara, "sh linux/preparar.sh 2>&1");
+        lanza(&prepara, "DSKART_AVANCE=1 sh linux/preparar.sh 2>&1");
     }
     if (strlen(codigo) != 6) ImGui::EndDisabled();
     if (!listo || ocupado) ImGui::EndDisabled();
@@ -434,6 +455,14 @@ static void pagina_inicio(void) {
     else if (!nombre[0]) ImGui::TextDisabled("%s", T("Pon tu nombre en Ajustes para poder jugar"));
     if (prepara.activo) {
         ImGui::TextWrapped("%s", T("Preparando el juego (la primera vez tarda unos minutos)..."));
+        if (prepara.avance >= 0) {  // el % de todo, en la barra
+            float f = prepara.avance > 1 ? 1 : prepara.avance;
+            char pct[16];
+            snprintf(pct, sizeof pct, "%d %%", (int)(f * 100 + 0.5f));
+            ImGui::PushStyleColor(ImGuiCol_PlotHistogram, ImVec4(1.0f, 0.80f, 0.20f, 1));
+            ImGui::ProgressBar(f, ImVec2(-1, 30), pct);
+            ImGui::PopStyleColor();
+        }
         ImGui::TextDisabled("%s", prepara.ultima);
     }
     if (version_nueva[0]) {

@@ -110,7 +110,7 @@ Everything is open source, so you can check it yourself:
 - ✅ Local multiplayer — over the same network or over the internet with a VPN such as Radmin VPN
 - 🧪 Linux (beta) — works, with its own launcher window
 - 🧪 macOS (beta, not tested yet) — the Linux version built on a Mac: see the Mac zip and tell us how it goes
-- 🌐 **Online play (beta):** use the game's own **Nintendo WFC** menu (Worldwide, Continental, Rivals, Friends) for up to 4 players. It runs on our own small server (no Wiimmfi needed); races go directly between players. Some networks (CG-NAT, mobile data) may not connect.
+- 🌐 **Online play (beta):** use the game's own **Nintendo WFC** menu (Worldwide, Continental, Rivals, Friends) for up to 8 players (since 1.1.0; everyone needs the same version). It runs on our own small server (no Wiimmfi needed); races go directly between players. Some networks (CG-NAT, mobile data) may not connect.
 - 🌐 **Internet rooms (beta):** in the launcher, one player presses **Create room** and shares the code; up to 8 players join with it, without Radmin. Then play from the game's Multiplayer menu.
 
 ## Credits
@@ -239,7 +239,7 @@ Todo es código abierto, así que puedes comprobarlo tú:
 - ✅ Multijugador local: en la misma red o por internet con una VPN como Radmin VPN
 - 🧪 Linux (beta): funciona, con su propia ventana de launcher
 - 🧪 macOS (beta, aún sin probar): la versión de Linux compilada en un Mac; mira el zip de Mac y cuéntanos cómo va
-- 🌐 **Online (beta):** usa el menú **Conexión Wi-Fi de Nintendo** del propio juego (Mundial, Continental, Con rival, Amigos) para hasta 4 jugadores. Funciona con nuestro propio servidor (sin Wiimmfi) y las carreras van directas entre jugadores. Algunas redes (CG-NAT, datos móviles) puede que no conecten.
+- 🌐 **Online (beta):** usa el menú **Conexión Wi-Fi de Nintendo** del propio juego (Mundial, Continental, Con rival, Amigos) para hasta 8 jugadores (desde la 1.1.0; todos con la misma versión). Funciona con nuestro propio servidor (sin Wiimmfi) y las carreras van directas entre jugadores. Algunas redes (CG-NAT, datos móviles) puede que no conecten.
 - 🌐 **Salas por internet (beta):** en el launcher, uno pulsa **Crear sala** y pasa el código; con él entran hasta 8 jugadores, sin Radmin. Después se juega desde el menú Multijugador del juego.
 
 ## Créditos

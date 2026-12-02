@@ -16,7 +16,8 @@ void wfc_tunel_pon(uint32_t vip, uint32_t ip, uint16_t puerto, uint32_t ipl, uin
 int wfc_tunel_direcciones(uint32_t *ip, uint16_t *puerto, uint32_t *ipl, uint16_t *puertol);      // las mías (STUN)
 
 extern int wfc_traza;
-#define WT(...) do { if (wfc_traza > 0) { fprintf(stderr, __VA_ARGS__); fflush(stderr); } } while (0)
+FILE *wfc_salida(void);  // stderr con MKDS_WIFI_LOG; si no, online_registro.txt (prueba del online de 8)
+#define WT(...) do { if (wfc_traza > 0) { FILE *wt_ = wfc_salida(); fprintf(wt_, __VA_ARGS__); fflush(wt_); } } while (0)
 
 static inline uint16_t g16(const uint8_t *p) { return (uint16_t)(p[0] << 8 | p[1]); }
 static inline uint32_t g32(const uint8_t *p) { return (uint32_t)p[0] << 24 | (uint32_t)p[1] << 16 | (uint32_t)p[2] << 8 | p[3]; }

@@ -59,6 +59,7 @@ static uint64_t frame_visto;   // última VBlank entregada
 static int linea_vista[2];
 
 static Cpu *cpu_de(int id) { return id ? &g_cpu7 : &g_cpu9; }
+uint32_t ds_arm9_reg(int r) { return r == 16 ? g_cpu9.func : g_cpu9.r[r & 15]; }  // para depurar
 
 static uint64_t ahora(void) {
     LARGE_INTEGER t;
@@ -78,7 +79,7 @@ static void irq(int id, uint32_t bits) {
 
 // MKDS_MIDE=1: cada segundo, cómo van los temporizadores y los turnos (para la música lenta)
 static int mide = -1;
-static uint64_t m_desb[2][4], m_perd[2][4], m_aten[2][4], m_hueco7, m_hueco7_max, m_vuelta7, m_turnos[2], m_video, m_video_max;
+static uint64_t m_desb[2][4], m_perd[2][4], m_aten[2][4], m_hueco7, m_hueco7_max, m_vuelta7, m_turnos[2], m_video, m_video_max, m_seg_video, m_seg_video_max;
 
 // ---- temporizadores --------------------------------------------------------
 static const int prescaler[4] = {1, 64, 256, 1024};
@@ -162,6 +163,27 @@ static void guion(uint64_t frame) {
         if (xy_suelta >= 0) g_guion_xy |= (uint16_t)(1u << xy_suelta);
         if (lapiz_suelta) g_lapiz = 0;
         suelta = 0; bit_suelta = xy_suelta = -1; lapiz_suelta = 0;
+    }
+    // MKDS_GUION_ESPERA="paso:segundos": al llegar el online a ese paso de la sala, no pulsa nada en esos segundos
+    // (pruebas del online de 8: un jugador que tarda en votar)
+    static int esp_paso = -2, esp_seg;
+    static uint32_t paso_antes;
+    static uint64_t esp_hasta;
+    if (esp_paso == -2) {
+        const char *e = getenv("MKDS_GUION_ESPERA");
+        if (!e || sscanf(e, "%d:%d", &esp_paso, &esp_seg) != 2) esp_paso = -1;
+    }
+    if (esp_paso >= 0) {
+        uint32_t o8_paso(void);
+        uint32_t ps = o8_paso();
+        if (ps != paso_antes) {
+            if ((int)ps == esp_paso) {
+                esp_hasta = frame + (uint64_t)esp_seg * 60;
+                fprintf(stderr, "  [guion] paso %u: espero %d s sin pulsar nada\n", ps, esp_seg);
+            }
+            paso_antes = ps;
+        }
+        if (frame < esp_hasta) { ultimo = frame; return; }
     }
     static const char *nombres[] = {"A", "B", "SELECT", "START", "DER", "IZQ", "ARRIBA", "ABAJO", "R", "L"};
     const char *p = g;
@@ -266,6 +288,9 @@ static void actualiza(void) {
             if (t >= t_fps + (uint64_t)RELOJ) {
                 extern void ventana_titulo_fps(int fps, int fps3d);
                 ventana_titulo_fps((int)frames_fps, (int)(gx_frames() - escenas_antes));
+                extern void o8_ritmo(uint32_t fotogramas, uint32_t video_ms, uint32_t video_max_ms, uint64_t ms);
+                o8_ritmo((uint32_t)frames_fps, (uint32_t)(m_seg_video * 1000 / RELOJ), (uint32_t)(m_seg_video_max * 1000 / RELOJ), t * 1000 / RELOJ);
+                m_seg_video = m_seg_video_max = 0;
                 escenas_antes = gx_frames();
                 frames_fps = 0;
                 t_fps = t;
@@ -308,8 +333,30 @@ static void actualiza(void) {
         } else {
             video_dibuja_aparte(hw[0].io);
         }
-        { uint64_t dv = ahora() - t_video; m_video += dv; if (dv > m_video_max) m_video_max = dv; }
+        { uint64_t dv = ahora() - t_video; m_video += dv; if (dv > m_video_max) m_video_max = dv;
+          m_seg_video += dv; if (dv > m_seg_video_max) m_seg_video_max = dv; }
+        {  // MKDS_LENTO="paso:segundos:ms": al llegar el online a ese paso, cada fotograma tarda ms de más durante
+           // esos segundos (pruebas: un PC que se atasca al cargar el circuito)
+            static int l_paso = -2, l_seg, l_ms;
+            static uint32_t l_antes;
+            static uint64_t l_hasta;
+            if (l_paso == -2) {
+                const char *e = getenv("MKDS_LENTO");
+                if (!e || sscanf(e, "%d:%d:%d", &l_paso, &l_seg, &l_ms) != 3) l_paso = -1;
+            }
+            if (l_paso >= 0) {
+                uint32_t o8_paso(void);
+                uint32_t ps = o8_paso();
+                if (ps != l_antes && (int)ps == l_paso) {
+                    l_hasta = GetTickCount64() + (uint64_t)l_seg * 1000;
+                    fprintf(stderr, "  [lento] paso %u: %d s a %d ms de más por fotograma\n", ps, l_seg, l_ms);
+                }
+                l_antes = ps;
+                if (GetTickCount64() < l_hasta) Sleep((DWORD)l_ms);
+            }
+        }
         guion(frame);
+        { extern void video_vuelca(const uint8_t *); video_vuelca(hw[0].io); }
         extern void nombre_por_frame(void);
         nombre_por_frame();  // el nombre del launcher en la partida (main_mkds.c)
         ventana_mensajes();

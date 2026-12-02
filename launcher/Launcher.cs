@@ -1291,6 +1291,7 @@ partial class Launcher {
         <StackPanel VerticalAlignment='Center' HorizontalAlignment='Center' Width='560'>
           <TextBlock x:Name='PrepTitulo' Text='Preparando el juego' Foreground='{StaticResource Texto}' FontSize='30' FontWeight='Black' HorizontalAlignment='Center'/>
           <TextBlock x:Name='PrepNota' Foreground='{StaticResource Suave}' FontSize='14' TextWrapping='Wrap' TextAlignment='Center' Margin='0,10,0,26'/>
+          <TextBlock x:Name='PrepPct' Foreground='{StaticResource Texto}' FontSize='34' FontWeight='Black' HorizontalAlignment='Center' Margin='0,0,0,8'/>
           <ProgressBar x:Name='PrepBarra' Height='10' Minimum='0' Maximum='100' Background='{StaticResource Panel2}'
                        Foreground='{StaticResource Amarillo}' BorderThickness='0'/>
           <TextBlock x:Name='PrepPaso' Foreground='{StaticResource Texto}' FontSize='14' HorizontalAlignment='Center' Margin='0,14,0,24'/>

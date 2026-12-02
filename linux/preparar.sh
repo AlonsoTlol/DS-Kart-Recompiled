@@ -23,12 +23,18 @@ mkdir -p rom
 
 # 1. sacar el código de la ROM y traducirlo a C (solo si cambian las herramientas o la ROM)
 # (compat.h y menu.h no cuentan: solo los usa el runtime, no el código traducido)
+# DSKART_AVANCE=1 (lo pone el launcher): líneas "AVANCE n" (el % de todo) y "AVANCE+" (un archivo compilado más
+# de los "Compilando N archivos") para la barra; en la terminal no salen
+avance() { [ -z "$DSKART_AVANCE" ] || echo "AVANCE $1"; }
 huella=$(cat tools/*.py faltan.txt faltan7.txt $(ls runtime/*.h | grep -v -e compat.h -e menu.h) rom/mkds.nds | cksum | cut -d' ' -f1)
 if [ "$(cat build/traduccion.txt 2>/dev/null)" != "$huella" ]; then
     echo "Leyendo tu ROM y traduciendo el código del juego a C..."
+    avance 1
     rm -rf extraido generado build/obj build/traduccion.txt
     python3 tools/nds_rom.py rom/mkds.nds extraido > /dev/null
+    avance 5
     python3 tools/traducir_mkds.py > /dev/null
+    avance 25
     mkdir -p build
     echo "$huella" > build/traduccion.txt
 fi
@@ -67,11 +73,13 @@ if [ "$total" -gt 0 ]; then
         [ "$3" != runtime ] && [ "$3" != menu ] && extra="$extra -Igenerado/$3"
         [ "$3" = runtime ] && extra="$SDL"
         [ "$3" = menu ] && extra="-fno-exceptions -fno-rtti -fno-threadsafe-statics"
-        clang '"$OPC"' $extra -c "$1" -o "$2" || { echo "ERROR en $1"; exit 255; }' sh
+        clang '"$OPC"' $extra -c "$1" -o "$2" || { echo "ERROR en $1"; exit 255; }
+        [ -z "$DSKART_AVANCE" ] || echo "AVANCE+"' sh
 fi
 
 # 3. unir
 if [ -n "$MAC" ]; then GL="-framework OpenGL"; else GL="-lGL"; fi
+avance 96
 clang -o build/mkds build/obj/*/*.o $(sdl2-config --libs) $GL -lpthread -lm
 rm -rf generado extraido   # ya compilado: cientos de MB que no hacen falta
 [ -n "$DSKART_APPDIR" ] && rm -rf build/zig   # AppImage: lo que Zig guarda por su cuenta (otro tanto)

@@ -7,6 +7,7 @@
 // Los motores dibujan línea a línea: 4 fondos + sprites, se ordenan por
 // prioridad, se aplican ventanas, transparencias y el brillo general.
 // De momento se dibuja el fotograma entero al llegar la VBlank.
+#include <stdio.h>
 #include "compat.h"
 #include "video.h"
 #include "gpu3d.h"
@@ -934,6 +935,33 @@ int video_presentacion(uint32_t *arriba, uint32_t *abajo) {
     return 1;
 }
 
+// MKDS_VUELCA_VRAM="paso:segundos:archivo" (pruebas): esos segundos después de llegar el online a ese paso (cuando ya
+// están las franjas), guarda los registros de vídeo, la paleta, la OAM y los 9 bancos de VRAM para estudiarlos
+// (las pantallas del online de 8). Formato: io (0x1070 bytes del ARM9), paleta 0x800, OAM 0x800, bancos A-I.
+void video_vuelca(const uint8_t *io9) {
+    static int paso = -2, hecho, espera;
+    static char ruta[260];
+    static uint64_t cuando;
+    if (paso == -2) {
+        const char *e = getenv("MKDS_VUELCA_VRAM");
+        if (!e || sscanf(e, "%d:%d:%259s", &paso, &espera, ruta) != 3) paso = -1;
+    }
+    if (paso < 0 || hecho) return;
+    uint32_t o8_paso(void);
+    if ((int)o8_paso() != paso) { cuando = 0; return; }  // cuenta desde que se entra en ese paso
+    if (!cuando) cuando = GetTickCount64() + (uint64_t)espera * 1000;
+    if (GetTickCount64() < cuando) return;
+    FILE *f = fopen(ruta, "wb");
+    if (!f) return;
+    fwrite(io9, 1, 0x1070, f);
+    fwrite(g_paleta, 1, sizeof g_paleta, f);
+    fwrite(g_oam, 1, sizeof g_oam, f);
+    for (int b = 0; b < 9; b++) fwrite(banco[b], 1, tam_banco[b], f);
+    fclose(f);
+    hecho = 1;
+    fprintf(stderr, "  [vram] volcada en %s\n", ruta);
+}
+
 void video_dibuja_aparte(const uint8_t *io9) {
     // lo mismo: sin captura en medio de una presentación, las dos pantallas no cuadran hasta el siguiente fotograma
     if (gx_doble(gx_indice()) && presentacion_fuera < 6) {
@@ -966,9 +994,21 @@ void video_dibuja_aparte(const uint8_t *io9) {
     SetEvent(ev_foto);
 }
 
+// La votación del circuito con más de 4 (carrera8.c): las baldosas de los sprites del motor A
+static uint8_t *const *v8_paginas;
+static const uint8_t *v8_baldosa(uint32_t t) {
+    uint32_t a = t * 32;
+    const uint8_t *p = v8_paginas[(a & 0x3FFFF) >> 14];
+    return p ? p + (a & 0x3FFF) : NULL;
+}
+
 static void monta(const uint8_t *io9, const uint8_t *pal, const uint8_t *oam, Tablas *t, uint32_t *arriba,
                   uint32_t *abajo) {
-    Motor a = {io9, (const uint16_t *)pal, (const uint16_t *)(pal + 0x200), oam,
+    static uint8_t oam8[0x400];  // con más de 4 en la votación: las 8 franjas en dos columnas
+    extern int c8_votos_oam(const uint8_t *, uint8_t *, const uint8_t *(*)(uint32_t), const uint16_t *);
+    v8_paginas = t->obj_a;
+    const uint8_t *oam_a = c8_votos_oam(oam, oam8, v8_baldosa, (const uint16_t *)(pal + 0x200)) ? oam8 : oam;
+    Motor a = {io9, (const uint16_t *)pal, (const uint16_t *)(pal + 0x200), oam_a,
                t->bg_a, t->obj_a, 0x7FFFF, 0x3FFFF, t->ext_bg_a, t->ext_obj_a, 1};
     Motor b = {io9 + 0x1000, (const uint16_t *)(pal + 0x400), (const uint16_t *)(pal + 0x600),
                oam + 0x400, t->bg_b, t->obj_b, 0x1FFFF, 0x1FFFF, t->ext_bg_b, t->ext_obj_b, 0};
