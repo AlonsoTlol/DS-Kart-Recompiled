@@ -306,14 +306,15 @@ static void *carga(const char *ruta, size_t *n) {
     return p;
 }
 
-// Nombre del jugador (NOMBRE en ajustes.ini, lo pone el launcher). La partida cargada está en 0x023CE2C8
-// (empieza por "NKSY") y el nombre va detrás, en UTF-16, hasta 10 letras. El juego lo copia del firmware al
+// Nombre del jugador (NOMBRE en ajustes.ini, lo pone el launcher). La partida cargada tiene un bloque que
+// empieza por "NKSY" y el nombre va detrás, en UTF-16, hasta 10 letras. El juego lo copia del firmware al
 // crear la partida; la del usuario se creó con el nombre vacío y el juego no deja cambiarlo. Se escribe en
 // cada fotograma si no coincide; al guardar, el juego lo deja ya en la partida.
 void discord_inicia(void);  // discord.c
 static int nombre_listo;
 void nombre_cambia(void) { nombre_listo = 0; }  // el menú ha cambiado MKDS_NOMBRE
 
+uint16_t g_mi_nombre[10];  // el último nombre visto en la partida cargada (para la sala de 8, carrera8.c)
 void nombre_por_frame(void) {
     static uint16_t nombre[10];
     int listo = nombre_listo;
@@ -327,10 +328,21 @@ void nombre_por_frame(void) {
         if (!nombre[0]) listo = 2;  // sin nombre: no se toca nada
         nombre_listo = listo;
     }
-    if (listo == 2) return;
-    uint8_t *p = g_main + (0x023CE2C8 & 0x3FFFFF);
-    if (memcmp(p, "NKSY", 4)) return;  // la partida aún no está cargada
-    if (memcmp(p + 4, nombre, sizeof nombre)) memcpy(p + 4, nombre, sizeof nombre);
+    // La partida no está siempre en el mismo sitio (0x023CE2C8 en octubre, 0x023CE2E8 ahora): se busca su
+    // cabecera "MKDSSV10NKSY" la primera vez y cada vez que deja de estar donde se vio.
+    static uint32_t dir;  // dónde está "NKSY"
+    static unsigned espera;
+    uint8_t *p = dir ? g_main + (dir & 0x3FFFFF) : NULL;
+    if (!p || memcmp(p - 8, "MKDSSV10NKSY", 12)) {
+        p = NULL; dir = 0;
+        if (espera) { espera--; return; }
+        espera = 30;  // si no está (aún no se ha cargado), se vuelve a mirar dentro de medio segundo
+        for (uint32_t d = 0x380000; d + 12 <= 0x400000; d += 4)
+            if (!memcmp(g_main + d, "MKDSSV10NKSY", 12)) { dir = 0x02000000 + d + 8; p = g_main + d + 8; break; }
+        if (!p) return;  // la partida aún no está cargada
+    }
+    if (listo != 2 && memcmp(p + 4, nombre, sizeof nombre)) memcpy(p + 4, nombre, sizeof nombre);
+    memcpy(g_mi_nombre, p + 4, sizeof g_mi_nombre);
 }
 
 // ajustes.ini (lo escribe el launcher): líneas CLAVE=valor que se convierten en las variables de siempre

@@ -1010,8 +1010,22 @@ static void monta(const uint8_t *io9, const uint8_t *pal, const uint8_t *oam, Ta
     const uint8_t *oam_a = c8_votos_oam(oam, oam8, v8_baldosa, (const uint16_t *)(pal + 0x200)) ? oam8 : oam;
     Motor a = {io9, (const uint16_t *)pal, (const uint16_t *)(pal + 0x200), oam_a,
                t->bg_a, t->obj_a, 0x7FFFF, 0x3FFFF, t->ext_bg_a, t->ext_obj_a, 1};
+    // la sala de espera del online con más de 4 (carrera8.c): las 8 fichas en dos columnas, en copias
+    static uint8_t oam8b[0x400], obj8b[0x4000], bg8b[0x4000];
+    static uint8_t *bg_b8[8], *obj_b8[8];
+    extern int c8_sala_pantalla(const uint8_t *, uint8_t *, const uint8_t *, uint8_t *, const uint8_t *, uint8_t *, uint16_t,
+                                uint32_t, uint16_t);
+    const uint8_t *oam_b = oam + 0x400;
+    uint8_t **pbg_b = t->bg_b, **pobj_b = t->obj_b;
+    if (t->bg_b[0] && t->obj_b[0] &&
+        c8_sala_pantalla(oam + 0x400, oam8b, t->obj_b[0], obj8b, t->bg_b[0], bg8b, (uint16_t)(io9[0x100E] | io9[0x100F] << 8),
+                         (uint32_t)(io9[0x1000] | io9[0x1001] << 8), (uint16_t)(io9[0x101C] | io9[0x101D] << 8))) {
+        memcpy(bg_b8, t->bg_b, sizeof bg_b8); memcpy(obj_b8, t->obj_b, sizeof obj_b8);
+        bg_b8[0] = bg8b; obj_b8[1] = obj8b;
+        oam_b = oam8b; pbg_b = bg_b8; pobj_b = obj_b8;
+    }
     Motor b = {io9 + 0x1000, (const uint16_t *)(pal + 0x400), (const uint16_t *)(pal + 0x600),
-               oam + 0x400, t->bg_b, t->obj_b, 0x1FFFF, 0x1FFFF, t->ext_bg_b, t->ext_obj_b, 0};
+               oam_b, pbg_b, pobj_b, 0x1FFFF, 0x1FFFF, t->ext_bg_b, t->ext_obj_b, 0};
     uint16_t powcnt = (uint16_t)(io9[0x304] | io9[0x305] << 8);
     uint32_t *sal_a = (powcnt >> 15) & 1 ? arriba : abajo;
     uint32_t *sal_b = (powcnt >> 15) & 1 ? abajo : arriba;

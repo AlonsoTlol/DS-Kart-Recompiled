@@ -620,3 +620,293 @@ int c8_votos_oam(const uint8_t *oam, uint8_t *sal, const uint8_t *(*obj)(uint32_
     }
     return 1;
 }
+
+// ---- La sala de espera del online con más de 4 (overlay 0, escena *(021B4C74)) -----------------------------------
+// El juego tiene 3 fichas de rival (filas de 52 puntos en la pantalla de abajo): con 7 rivales escribía la lista de
+// aids (+34) y sus marcas (+24) fuera de su sitio y pisaba el número de rivales (+30). Ahora la escena se queda con
+// los 3 primeros (02183D50, 02183D70, 02183D78) y aquí se hacen las fichas que faltan (la tuya y la de los rivales
+// 4-7) con las mismas funciones del juego: nombre 021202B0, victorias 02120240, derrotas 0212025C, número a texto
+// 02124FAC y texto 0212426C, en lienzos copiados de los de la fila 1. video.c (c8_sala_pantalla) pone las 8 en dos
+// columnas de 4 en la pantalla de abajo (la maqueta que aprobó el usuario el 03/12).
+#define S8_BASE 0x029C8000u              // memoria nueva: registros falsos, lienzos, textos y búferes
+#define S8_P    (S8_BASE + 0x0F0u)       // "base" falsa (u16 en +6 = 0)
+#define S8_TXT  (S8_BASE + 0x100u)       // textos (nombre de 10 letras y números), 0x40 cada uno
+#define S8_REG  (S8_BASE + 0x800u)       // registros de 64 bytes: 3 por ficha (nombre, victorias, derrotas)
+#define S8_LIE  (S8_BASE + 0x1000u)      // lienzos, 0x100 cada uno
+#define S8_BUF  (S8_BASE + 0x3000u)      // búferes de los lienzos, 0x400 cada uno (detrás de los 24 lienzos)
+volatile uint32_t c8_sala_rivales;       // rivales de verdad (sin uno mismo)
+volatile int c8_sala_lista;              // fichas hechas
+static int c8_sala_rehacer;              // ha cambiado el número de rivales: rehacer las fichas
+static uint32_t c8_sala_pant;            // cómo estaba la pantalla de abajo al verse la sala (DISPCNT y BG3CNT)
+volatile uint32_t c8_sala_marca;         // sube cada fotograma de la sala
+static uint8_t sala_aid[8];
+typedef struct {
+    int hay;
+    uint32_t nombre, victorias, derrotas;              // las del juego: baldosas de sus textos
+    uint32_t buf_nombre, buf_victorias, buf_derrotas;  // las nuevas: búferes de sus lienzos (memoria nueva)
+} C8Ficha;
+// lo que necesita video.c: por ficha (0 = la tuya, 1-3 las del juego, 4-7 los rivales 4-7) dónde está cada texto
+C8Ficha c8_sala_fichas[8];
+
+void c8_sala_cuenta(uint32_t dir, uint32_t n) {  // 02183D50: los rivales (la escena, como mucho 3)
+    c8_sala_rivales = n;
+    mem_wr32(dir + 0x30, n < 3 ? n : 3);
+    c8_sala_rehacer = 1;
+}
+void c8_sala_aid(uint32_t i, uint32_t aid, uint32_t dir) {  // 02183D70: el aid de la fila i
+    if (i < 3) mem_wr8(dir, aid);
+    if (i < 8) sala_aid[i] = (uint8_t)aid;
+}
+void c8_sala(Cpu *c);
+void c8_sala_cuenta_marca(void) {  // 02183B80: cada fotograma de la sala
+    c8_sala_marca++;
+    // las fichas, desde el primer fotograma (con 0 rivales el juego no llega a 02183E98) y cada vez que cambian
+    extern Cpu g_cpu9;
+    if (!c8_sala_lista || c8_sala_rehacer) c8_sala(&g_cpu9);
+}
+
+// Escribe el texto t en el lienzo copiado del de estilo idx (0 = nombre o número de la fila 1) y devuelve el búfer
+static uint32_t sala_texto(Cpu *c, uint32_t s, uint32_t idx, uint32_t hueco, uint32_t t, uint32_t r0) {
+    uint32_t regs = mem_rd32(s + 0x10D4), p = mem_rd32(s + 0x16F0), banco = mem_rd32(s + 0x16F8);
+    uint32_t reg0 = regs + (mem_rd16(p + 6) + idx) * 64, l0 = mem_rd32(reg0 + 0x3C);
+    uint32_t reg = S8_REG + hueco * 64, l = S8_LIE + hueco * 0x100, b = S8_BUF + hueco * 0x400;
+    uint32_t b0 = mem_rd32(l0 + 0x30), tam = mem_rd32(l0 + 0x34);
+    if (tam > 0x400) return 0;
+    for (uint32_t i = 0; i < 64; i += 4) mem_wr32(reg + i, mem_rd32(reg0 + i));
+    for (uint32_t i = 0; i < 0x100; i += 4) {
+        uint32_t w = mem_rd32(l0 + i);
+        mem_wr32(l + i, w == b0 ? b : w == l0 ? l : w);
+    }
+    mem_wr32(l + 0x38, 1000);  // a donde lo copia el juego no hay VRAM (se pierde): video.c lo coge del búfer
+    mem_wr32(reg + 0x3C, l);
+    mem_wr16(S8_P + 6, 0);
+    R[0] = r0; R[1] = idx; R[2] = banco; R[3] = t;
+    R[13] -= 8;
+    mem_wr32(R[13], S8_P);
+    mem_wr32(R[13] + 4, reg - idx * 64);  // registros + idx * 64 = el nuestro (idx es también el estilo del texto)
+    llama(c, 0x0212426D);
+    R[13] += 8;
+    return b;
+}
+
+void c8_sala(Cpu *c) {  // 02183E98 (el juego acaba de llenar sus fichas) y el primer fotograma de la sala
+    uint32_t n = c8_sala_rivales;
+    if (n > 7) { c8_sala_lista = 0; return; }
+    {   // la escena aún sin hacer (el primer fotograma): ya se hará
+        uint32_t s0 = mem_rd32(0x021B4C74);
+        if ((s0 >> 24) != 0x02 || (mem_rd32(s0 + 0x10D4) >> 24) != 0x02 || (mem_rd32(s0 + 0x16F0) >> 24) != 0x02) return;
+    }
+    c8_sala_rehacer = 0;
+    uint32_t r[16], f[5] = {c->n, c->z, c->c, c->v, c->q}, ctl = c->ctl;
+    memcpy(r, c->r, sizeof r);
+    uint32_t s = mem_rd32(0x021B4C74);
+    uint32_t i_nom = mem_rd8(0x021B0664), i_vic = mem_rd8(0x021B0670), i_der = mem_rd8(0x021B0671);
+    llama(c, 0x0219BB51);  // DWC_GetMyAID
+    uint32_t yo = R[0] & 0xFF;
+    // las fichas del juego (filas 1-3): dónde tiene sus textos (baldosas)
+    uint32_t regs = mem_rd32(s + 0x10D4), p = mem_rd32(s + 0x16F0);
+    for (uint32_t f8 = 1; f8 <= 3; f8++) {
+        C8Ficha *k = &c8_sala_fichas[f8];
+        uint32_t fila = f8 - 1;
+        k->nombre = mem_rd32(mem_rd32(regs + (mem_rd16(p + 6) + mem_rd8(0x021B0664 + fila)) * 64 + 0x3C) + 0x38);
+        k->victorias = mem_rd32(mem_rd32(regs + (mem_rd16(p + 6) + mem_rd8(0x021B0670 + fila * 2)) * 64 + 0x3C) + 0x38);
+        k->derrotas = mem_rd32(mem_rd32(regs + (mem_rd16(p + 6) + mem_rd8(0x021B0671 + fila * 2)) * 64 + 0x3C) + 0x38);
+        k->buf_nombre = k->buf_victorias = k->buf_derrotas = 0;
+        k->hay = fila < n ? 1 : 2;  // 2: hueco vacío ("Buscando...")
+    }
+    // las nuevas: la tuya (0) y los rivales 4-7 (4-7)
+    for (uint32_t f8 = 0; f8 < 8; f8++) {
+        if (f8 >= 1 && f8 <= 3) continue;
+        C8Ficha *k = &c8_sala_fichas[f8];
+        k->hay = 2;
+        k->buf_nombre = k->buf_victorias = k->buf_derrotas = 0;
+        uint32_t aid = f8 == 0 ? (yo > 7 ? 0 : yo) : (f8 - 1 < n ? sala_aid[f8 - 1] : 0xFF);
+        if (aid > 7) continue;
+        uint32_t t = S8_TXT + f8 * 0xC0;
+        R[0] = aid;
+        llama(c, 0x021202B0);  // el nombre (10 letras UTF-16)
+        // el tuyo no está ahí (el juego no se lo recibe a sí mismo): el de la partida cargada, que
+        // nombre_por_frame (main_mkds.c) deja en g_mi_nombre
+        uint32_t nom = R[0];
+        extern uint16_t g_mi_nombre[10];
+        for (uint32_t i = 0; i < 0x14; i += 2) mem_wr16(t + i, f8 == 0 ? g_mi_nombre[i / 2] : mem_rd16(nom + i));
+        mem_wr16(t + 0x14, 0);
+        k->buf_nombre = sala_texto(c, s, i_nom, f8 * 3, t, 1);
+        R[0] = aid;
+        llama(c, 0x02120240);  // victorias
+        uint32_t v = R[0] > 9999 ? 9999 : R[0];
+        R[0] = aid;
+        llama(c, 0x0212025C);  // derrotas
+        uint32_t d = R[0] > 9999 ? 9999 : R[0];
+        R[0] = v; R[1] = t + 0x40;
+        llama(c, 0x02124FAD);
+        k->buf_victorias = sala_texto(c, s, i_vic, f8 * 3 + 1, t + 0x40, 1);
+        R[0] = d; R[1] = t + 0x80;
+        llama(c, 0x02124FAD);
+        k->buf_derrotas = sala_texto(c, s, i_der, f8 * 3 + 2, t + 0x80, 1);
+        k->hay = k->buf_nombre ? 1 : 2;
+    }
+    c8_sala_pant = 0;
+    c8_sala_lista = 1;
+    memcpy(c->r, r, sizeof r);
+    c->n = f[0]; c->z = f[1]; c->c = f[2]; c->v = f[3]; c->q = f[4]; c->ctl = ctl;
+}
+
+// Al montar la pantalla de abajo (video.c): siempre que estén las fichas hechas, la sala con 8 fichas en dos
+// columnas de 4 (40 puntos de alto cada una): el fondo (BG3) con fichas de media anchura hechas con las baldosas del
+// juego, y encima el cuadrado del jugador, el nombre, VICTORIAS/DERROTAS y los números en pequeño y la caja "?".
+// oam: la OAM del motor B; sal: la nueva. obj1: 16 KB para las baldosas 512-1023 de sus sprites (las de las fichas
+// nuevas: el motor B solo tiene 16 KB). bg0/bgsal: los primeros 16 KB de sus fondos (el mapa de BG3 está ahí) y la
+// copia que se cambia. bg3cnt: su registro. Devuelve 0 si no hay que cambiar nada.
+extern uint8_t g_extra[0x200000];
+static uint32_t s8_visto, s8_quieto;
+static void s8_pon(uint16_t *o, int *n, uint16_t a0, uint16_t a1, uint16_t a2) {
+    if (*n >= 128) return;
+    o[*n * 4] = a0; o[*n * 4 + 1] = a1; o[*n * 4 + 2] = a2;
+    (*n)++;
+}
+static void s8_trozo(uint16_t *o, int *n, int x, int y, int forma, int tam, uint32_t baldosa, int pal) {
+    s8_pon(o, n, (uint16_t)((forma << 14) | (y & 0xFF)), (uint16_t)((tam << 14) | (x & 0x1FF)),
+           (uint16_t)((baldosa & 0x3FF) | (1 << 10) | (pal << 12)));
+}
+// un trozo escalado con el grupo g (sin tamaño doble): centrado en (cx, cy)
+static void s8_trozo_g(uint16_t *o, int *n, int cx, int cy, int forma, int tam, int w, int h, uint32_t baldosa, int pal, int g) {
+    s8_pon(o, n, (uint16_t)((forma << 14) | 0x100 | ((cy - h / 2) & 0xFF)),
+           (uint16_t)((tam << 14) | (g << 9) | ((cx - w / 2) & 0x1FF)), (uint16_t)((baldosa & 0x3FF) | (1 << 10) | (pal << 12)));
+}
+int c8_sala_pantalla(const uint8_t *oam, uint8_t *sal, const uint8_t *obj0, uint8_t *obj1, const uint8_t *bg0, uint8_t *bgsal,
+                     uint16_t bg3cnt, uint32_t dispcnt, uint16_t bg3hofs) {
+    // la sala se ve hasta que se pasa a elegir personaje (el paso 7 de la sala del online, +1950 del control)
+    uint32_t o8_paso(void);
+    uint32_t paso = o8_paso();
+    if (paso > 6) c8_sala_lista = 0;  // ya fuera de la sala (en las carreras siguientes no se vuelve a ella)
+    // al darle atrás la sala deja de correr (02183B80 ya no sube la marca) y se vuelve a "Elige un tipo de
+    // competición" con las mismas capas: las fichas se quitan (y al volver a buscar se hacen de nuevo)
+    static uint32_t marca_antes;
+    static int quieta;
+    if (c8_sala_marca != marca_antes) { marca_antes = c8_sala_marca; quieta = 0; }
+    else if (c8_sala_lista && ++quieta >= 4) { c8_sala_lista = 0; c8_sala_rivales = 0; }
+    if (!c8_sala_lista) return 0;
+    // el paso 7 llega algo después de cambiar de pantalla: mientras la de abajo no sea la de la sala (otras capas
+    // u otro BG3), no se toca nada
+    uint32_t pant = (dispcnt & 0x1F07u) << 16 | bg3cnt;
+    const uint16_t *e = (const uint16_t *)oam;
+    uint16_t *o = (uint16_t *)sal;
+    int n = 0;
+    // la caja "?" de cada fila del juego (32x32 rotable en x 176): la de la fila de arriba sirve para las nuevas
+    int caja_t[3] = {-1, -1, -1}, caja_p[3] = {0, 0, 0};
+    for (int k = 0; k < 128; k++) {
+        uint16_t a0 = e[k * 4], a1 = e[k * 4 + 1], a2 = e[k * 4 + 2];
+        if ((a0 & 0x300) == 0x200 || !(a0 & 0x100)) continue;
+        if (((a0 >> 14) & 3) != 0 || ((a1 >> 14) & 3) != 2 || (a1 & 0x1FF) != 176) continue;
+        int y = (int8_t)(a0 & 0xFF) + 6, fila = (y + 26) / 52;
+        if (fila >= 0 && fila < 3) { caja_t[fila] = a2 & 0x3FF; caja_p[fila] = a2 >> 12; }
+    }
+    // cómo es la pantalla de la sala: se apunta la primera vez que se ven las cajas "?" (al entrar, la de abajo
+    // aún es la de antes)
+    if (!c8_sala_pant) {
+        if (caja_t[0] < 0 && caja_t[1] < 0 && caja_t[2] < 0) return 0;
+        c8_sala_pant = pant;
+    }
+    if (pant != c8_sala_pant) return 0;
+    // "Buscando..." de los huecos vacíos: el texto del juego (120x32 en x 55: 64x32, 32x32, 16x32 y 8x32, 60
+    // baldosas seguidas) se copia cuando se ve en alguna de sus filas y se pone en las baldosas 576-635 (las de la
+    // ficha 1, que usa las del juego). Así sale en el idioma del juego.
+    static uint8_t busc[60 * 32];
+    static int busc_hay;
+    for (int k = 0; k < 128 && obj0; k++) {
+        uint16_t a0 = e[k * 4], a1 = e[k * 4 + 1], a2 = e[k * 4 + 2];
+        if ((a0 & 0x300) || ((a0 >> 14) & 3) != 1 || ((a1 >> 14) & 3) != 3 || (a1 & 0x1FF) != 55) continue;
+        uint32_t b = a2 & 0x3FF;
+        if (b + 60 > 512) continue;
+        memcpy(busc, obj0 + b * 32, sizeof busc);
+        busc_hay = 1;
+        break;
+    }
+    if (busc_hay) memcpy(obj1 + (576 - 512) * 32, busc, sizeof busc);
+    // lo que no es de las fichas se queda (la barra de abajo y lo de más abajo de y 150)
+    for (int k = 0; k < 128; k++) {
+        uint16_t a0 = e[k * 4], a1 = e[k * 4 + 1], a2 = e[k * 4 + 2];
+        if ((a0 & 0x300) == 0x200) continue;
+        int y = a0 & 0xFF;
+        // solo la barra de abajo (y 150-191): por encima, las fichas; por debajo, sprites aparcados fuera de la
+        // pantalla (con ellos no cabían las 8 fichas en los 128 sprites)
+        if (y < 150 || y >= 192) continue;
+        if (a0 & 0x100) { a0 &= ~0x0300; a1 &= ~0x3E00; }
+        s8_pon(o, &n, a0, a1, a2);
+    }
+    // las 8 fichas
+    int n_barra = n;
+    for (int f8 = 0; f8 < 8; f8++) {
+        C8Ficha *k = &c8_sala_fichas[f8];
+        if (!k->hay) continue;
+        int x0 = (f8 / 4) * 128, y0 = (f8 % 4) * 40;
+        int fila = f8 >= 1 && f8 <= 3 ? f8 - 1 : 0;
+        if (k->hay == 2) {  // hueco vacío: el cuadrado, "Buscando..." en medio y la caja
+            s8_trozo(o, &n, x0 + 8, y0 + 4, 0, 1, 0, 1);
+            s8_trozo(o, &n, x0 + 8, y0 + 4, 0, 1, 0, 0);
+            if (busc_hay) {
+                int bx = x0 + 2, by = y0 + 4;  // el texto va centrado en sus 120 de ancho
+                s8_trozo(o, &n, bx, by, 1, 3, 576, 15);
+                s8_trozo(o, &n, bx + 64, by, 0, 2, 576 + 32, 15);
+                s8_trozo(o, &n, bx + 96, by, 2, 2, 576 + 48, 15);
+            }
+            if (caja_t[fila] >= 0)
+                s8_trozo_g(o, &n, x0 + 113, y0 + 20, 0, 2, 32, 32, (uint32_t)caja_t[fila], caja_p[fila], 2);
+            continue;
+        }
+        uint32_t tn = k->nombre, tv = k->victorias, td = k->derrotas;
+        if (k->buf_nombre) {  // las nuevas: sus búferes a las baldosas 512 + 64 * ficha
+            uint32_t b = 512 + 64 * f8;
+            memcpy(obj1 + (b - 512) * 32, g_extra + (k->buf_nombre & 0x1FFFFF), 30 * 32);
+            memcpy(obj1 + (b + 32 - 512) * 32, g_extra + (k->buf_victorias & 0x1FFFFF), 12 * 32);
+            memcpy(obj1 + (b + 48 - 512) * 32, g_extra + (k->buf_derrotas & 0x1FFFFF), 12 * 32);
+            tn = b; tv = b + 32; td = b + 48;
+        }
+        // el cuadrado del jugador
+        s8_trozo(o, &n, x0 + 8, y0 + 4, 0, 1, 0, 1);
+        s8_trozo(o, &n, x0 + 8, y0 + 4, 0, 1, 0, 0);
+        // el nombre: 3 trozos de 32x16 y uno de 16x16 (el último, de 8, no hace falta en media ficha)
+        for (int p = 0; p < 3; p++) s8_trozo(o, &n, x0 + 26 + p * 32, y0 + 3, 1, 2, tn + p * 8, 15);
+        // VICTORIAS y DERROTAS a la mitad (grupo 0) y los números a 0,7 (grupo 1)
+        // (la tuya, sin números: el juego no tiene tus victorias y derrotas donde las de los rivales)
+        for (int p = 0; p < 2 && f8; p++) {
+            s8_trozo_g(o, &n, x0 + 8 + p * 16 + 8, y0 + 26, 1, 2, 32, 16, 4 + p * 8, 1, 0);
+            s8_trozo_g(o, &n, x0 + 60 + p * 16 + 8, y0 + 26, 1, 2, 32, 16, 20 + p * 8, 1, 0);
+        }
+        if (f8) {
+            s8_trozo_g(o, &n, x0 + 41 + 11, y0 + 26, 1, 2, 32, 16, tv, 15, 1);  // (el número va a la izquierda del trozo)
+            s8_trozo_g(o, &n, x0 + 93 + 11, y0 + 26, 1, 2, 32, 16, td, 15, 1);
+        }
+        // la caja "?" a 0,6 (grupo 2)
+        if (caja_t[fila] >= 0)
+            s8_trozo_g(o, &n, x0 + 113, y0 + 20, 0, 2, 32, 32, (uint32_t)caja_t[fila], caja_p[fila], 2);
+    }
+    // al entrar y al salir el juego desliza la pantalla (BG3HOFS): las fichas se mueven con su fondo
+    for (int k = n_barra; k < n; k++) o[k * 4 + 1] = (uint16_t)((o[k * 4 + 1] & ~0x1FF) | ((o[k * 4 + 1] - bg3hofs) & 0x1FF));
+    for (int k = n; k < 128; k++) { o[k * 4] = 0x0200; o[k * 4 + 1] = 0; o[k * 4 + 2] = 0; }
+    for (int k = 0; k < 128; k++) o[k * 4 + 3] = 0;
+    static const uint16_t esc[3] = {512, 366, 427};  // 1/0,5, 1/0,7, 1/0,6 (en 1/256)
+    for (int g = 0; g < 3; g++) { o[(g * 4) * 4 + 3] = esc[g]; o[(g * 4 + 3) * 4 + 3] = esc[g]; }
+    // el fondo: BG3 con las fichas de media anchura, hechas con sus baldosas (cuadros 021/022, verde 020,
+    // borde de arriba 001/002, raya de abajo 029/028) y su paleta
+    memcpy(bgsal, bg0, 0x4000);
+    uint32_t mapa = ((bg3cnt >> 8) & 31) * 0x800;
+    if (mapa + 0x800 > 0x4000) return 1;
+    const uint16_t *mo = (const uint16_t *)(bg0 + mapa);
+    uint16_t *ms = (uint16_t *)(bgsal + mapa);
+    uint16_t ent[0x30] = {0};
+    for (int i = 0; i < 32 * 32; i++) { uint16_t v = mo[i]; if ((v & 0x3FF) < 0x30 && !ent[v & 0x3FF] && !(v & 0x0C00)) ent[v & 0x3FF] = v; }
+    for (int i = 0; i < 0x30; i++) if (!ent[i]) ent[i] = (uint16_t)(i | (mo[32 + 3] & 0xF000));
+    for (int ty = 0; ty < 20; ty++)
+        for (int tx = 0; tx < 32; tx++) {
+            int r = ty % 5, c = tx % 16, cuadro = c == 0 || c == 15;
+            uint16_t v;
+            if (!c8_sala_fichas[(tx / 16) * 4 + ty / 5].hay) v = 0;  // hueco sin jugador: sin ficha
+            else if (r == 0) v = ent[cuadro ? 0x002 : 0x001];
+            else if (r == 4) v = ent[cuadro ? 0x028 : 0x029];
+            else v = cuadro ? ent[(ty & 1) ? 0x022 : 0x021] : ent[0x020];
+            ms[ty * 32 + tx] = v;
+        }
+    return 1;
+}

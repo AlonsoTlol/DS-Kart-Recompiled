@@ -88,6 +88,14 @@ PARCHES_O0 = {
     # no hace daño: se vuelve a buscar en la siguiente vuelta.
     0x021A1016: ("R[0] == 3", "R[0] = 0; R[13] += 0x1B4;"),
     0x0219E596: ("R[0] == 3", "R[4] = 0;"),
+    # La sala de espera con más de 4 (runtime/carrera8.c, c8_sala): la escena se queda con 3 rivales (con 7 escribía la
+    # lista de aids y sus marcas fuera de sitio y pisaba el número de rivales, +30), y al llenar sus fichas se hacen
+    # las demás (la tuya y las de los rivales 4-7), que video.c pone en dos columnas de 4.
+    0x02183D50: ("1", "{ extern void c8_sala_cuenta(uint32_t, uint32_t); c8_sala_cuenta(R[0], R[1]); }"),  # str r1, [r0, #0x30]
+    0x02183D70: ("1", "{ extern void c8_sala_aid(uint32_t, uint32_t, uint32_t); c8_sala_aid(R[4], R[5], R[0]); }"),  # strb r5, [r0]
+    0x02183D78: ("1", "if (R[4] < 3u) wr32(R[1] + 0x24u, R[0]);"),  # str r0, [r1, #0x24]
+    0x02183E98: ("1", "{ extern void c8_sala(Cpu *); c8_sala(c); } R[1] = 0; c->n = 0; c->z = 1;"),  # movs r1, #0
+    0x02183B82: ("1", "{ extern void c8_sala_cuenta_marca(void); c8_sala_cuenta_marca(); } R[13] -= 0x6Cu;"),  # sub sp, #0x6c
 }
 
 

@@ -933,8 +933,56 @@ static void sb_envia(Sb *s, const uint8_t *d, int n) {
     free(b);
 }
 
+// Con muchos buscando a la vez, cada DS se juntaba con una distinta: salían 3 o 4 grupos pequeños a la vez y, al
+// crecer, chocaban y se deshacían (estado 18 del DWC), una y otra vez. Para que vayan todos al mismo, de la lista de
+// la búsqueda solo se deja un anfitrión: el grupo más grande que admita a más (a igualdad, la IP virtual más baja). Si
+// ese soy yo, o ya tengo grupo, la lista va vacía y espero a que vengan. Si el elegido está ocupado con otro que entra
+// (dwc_mresv), también va vacía: se vuelve a mirar al rato, sin irse a otro. Devuelve 0 si no se toca la lista (no es
+// una búsqueda), 0xFFFFFFFF si va vacía y si no la IP virtual del elegido.
+static int numplayers_de(const char *claves_tab) {  // "\tclave\tvalor..."
+    char v[16];
+    clave_de(claves_tab, "numplayers", 10, v, sizeof v);
+    return atoi(v);
+}
+static uint32_t sb_lider(const char *filtro, const char *lista) {
+    if (!strstr(filtro, "numplayers <")) return 0;  // las consultas de una DS concreta (dwc_pid = ...) no se tocan
+    char suave[1024];  // el filtro sin lo de "ocupado con otro"
+    snprintf(suave, sizeof suave, "%s", filtro);
+    static const char ocupado[] = " and dwc_mresv != dwc_pid";
+    char *r = strstr(suave, ocupado);
+    size_t lo = sizeof ocupado - 1;
+    if (r) memmove(r, r + lo, strlen(r + lo) + 1);
+    uint32_t mejor = 0;
+    int mejor_n = -1;
+    for (const char *l = lista; l && *l; l = strchr(l, '\n') ? strchr(l, '\n') + 1 : NULL) {
+        char vip[20];
+        if (l[0] != 's' || sscanf(l, "s %19s", vip) != 1) continue;
+        const char *fin = strchr(l, '\n');
+        size_t lc = fin ? (size_t)(fin - l) : strlen(l);
+        char *claves = malloc(lc + 1);
+        memcpy(claves, l, lc);
+        claves[lc] = 0;
+        char *t = strchr(claves, '\t');
+        if (t && pasa_filtro(suave, t)) {
+            int np = numplayers_de(t);
+            uint32_t v = txt_ip(vip);
+            if (np > mejor_n || (np == mejor_n && v < mejor)) { mejor_n = np; mejor = v; }
+        }
+        free(claves);
+    }
+    // yo: "numplayers\tN\n" en mis claves (las del último latido)
+    int mio = 0;
+    const char *m = strstr(qr.claves, "numplayers\t");
+    if (m && (m == qr.claves || m[-1] == '\n')) mio = atoi(m + 11);
+    if (mio > 0) return 0xFFFFFFFFu;  // ya tengo grupo: que vengan a mí (los grupos no se juntan entre sí)
+    if (mejor_n < 0) return 0;  // no hay nadie
+    if (mejor_n == 0 && (uint32_t)IP_DS < mejor) return 0xFFFFFFFFu;  // nadie tiene grupo y el elegido soy yo
+    return mejor;
+}
+
 static void sb_lista(Sb *s, const char *lista) {
     static uint8_t o[32768];
+    uint32_t lider = sb_lider(s->filtro, lista);
     char campos[32][40];
     int nc = 0, n = 0, servidores = 0;
     for (const char *p = s->campos; *p && nc < 32;) {  // "\clave1\clave2..."
@@ -964,7 +1012,7 @@ static void sb_lista(Sb *s, const char *lista) {
         char *t = strchr(claves, '\t');
         uint32_t v = txt_ip(vip);
         wfc_tunel_pon(v, txt_ip(ip), (uint16_t)ipp, txt_ip(ipl), (uint16_t)iplp);
-        if (t && pasa_filtro(s->filtro, t) && n < (int)sizeof o - 2048) {
+        if (t && (!lider || v == lider) && pasa_filtro(s->filtro, t) && n < (int)sizeof o - 2048) {
             o[n++] = 2 | 16 | 32 | 64;  // IP privada, puerto, puerto privado, claves
             p32(o + n, v); p16(o + n + 4, (uint16_t)puerto);
             p32(o + n + 6, v); p16(o + n + 10, (uint16_t)puerto);
@@ -982,7 +1030,10 @@ static void sb_lista(Sb *s, const char *lista) {
     o[n++] = 0;
     p32(o + n, 0xFFFFFFFF);
     n += 4;
-    WT("[wfc] server browser: lista con %d\n", servidores);
+    if (lider) {
+        char b[20];
+        WT("[wfc] server browser: lista con %d (solo %s)\n", servidores, lider == 0xFFFFFFFFu ? "yo" : ip_txt(lider, b));
+    } else WT("[wfc] server browser: lista con %d\n", servidores);
     sb_envia(s, o, n);
 }
 
